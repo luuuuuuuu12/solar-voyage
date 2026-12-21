@@ -1,0 +1,952 @@
+/* ===========================================================
+   xingqiu.css —— 天体详情页
+   和首页同一套深空配色，但这里是「读」的版式：没有 HUD，只有字和图。
+   =========================================================== */
+
+:root {
+  --di: #05080e;
+  --wen: #e8f4ff;
+  --ruo: #8ea6c4;
+  --zhu: #6ee7ff;
+  --xian: rgba(120, 170, 220, 0.16);
+  --ka: rgba(12, 22, 34, 0.62);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--di);
+  color: var(--wen);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  font-weight: 300;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 页面底色：一层很淡的星云，跟首页接得上 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 78% 12%, rgba(40, 78, 122, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 12% 78%, rgba(58, 40, 96, 0.18), transparent 72%),
+    var(--di);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 顶栏 ---------- */
+.ding {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 38px;
+  border-bottom: 1px solid rgba(110, 231, 255, 0.1);
+  background: rgba(5, 8, 14, 0.82);
+  backdrop-filter: blur(14px);
+}
+.fan {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ruo);
+  border: 1px solid var(--xian);
+  padding: 6px 14px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.fan:hover { color: var(--zhu); border-color: rgba(110, 231, 255, 0.5); }
+.logo {
+  margin: 0 auto;
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-align: center;
+}
+.logo em {
+  display: block;
+  font-style: normal;
+  font-size: 8.5px;
+  letter-spacing: 0.36em;
+  color: var(--zhu);
+  opacity: 0.7;
+  margin-top: 2px;
+}
+.hao-ding { font-size: 11px; letter-spacing: 0.16em; color: rgba(142, 166, 196, 0.7); }
+
+/* ---------- 头图 ---------- */
+.nei { max-width: 1180px; margin: 0 auto; padding: 0 38px; }
+
+.tou {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 74vh;
+  padding: 60px 0 40px;
+}
+.hao {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--zhu);
+  opacity: 0.8;
+}
+.tou h1 {
+  margin: 14px 0 6px;
+  font-size: clamp(46px, 7vw, 88px);
+  font-weight: 200;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+.ying {
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  color: rgba(142, 166, 196, 0.78);
+}
+.lei {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--xian);
+  font-size: 13.5px;
+  color: #cfe2f5;
+  letter-spacing: 0.06em;
+}
+.yin { margin-top: 8px; font-size: 12.5px; color: var(--ruo); letter-spacing: 0.04em; }
+
+.niu { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.niu-zhu, .niu-ci {
+  padding: 11px 26px;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  border: 1px solid rgba(110, 231, 255, 0.42);
+  transition: all 0.2s;
+}
+.niu-zhu {
+  color: #04121a;
+  background: linear-gradient(180deg, #a9f2ff, #6ee7ff);
+  border-color: #9ff0ff;
+}
+.niu-zhu:hover { box-shadow: 0 0 30px rgba(110, 231, 255, 0.55); }
+.niu-ci { color: #cfe2f5; background: rgba(110, 231, 255, 0.04); }
+.niu-ci:hover { border-color: rgba(110, 231, 255, 0.8); color: #fff; }
+
+/* 星球本体：一层贴图 + 一道明暗界线 + 一圈边缘光 */
+.qiu-kuang {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qiu {
+  display: block;
+  width: min(42vw, 460px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: #0a1420;
+  box-shadow:
+    inset -46px -34px 96px rgba(0, 0, 0, 0.88),
+    inset 10px 8px 60px rgba(255, 255, 255, 0.05),
+    0 0 90px rgba(110, 231, 255, 0.05);
+  animation: fu 9s ease-in-out infinite;
+}
+/* 太阳是自己在发光，别给它压暗角 */
+.qiu.taiyang {
+  box-shadow:
+    0 0 90px rgba(255, 168, 86, 0.45),
+    0 0 200px rgba(255, 132, 40, 0.28);
+}
+.guang {
+  position: absolute;
+  width: min(52vw, 580px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 231, 255, 0.08);
+  pointer-events: none;
+}
+
+/* 真 3D 球：canvas 撑满原来的圆位，拖动旋转 */
+.qiu3d {
+  display: block;
+  width: min(42vw, 460px);
+  height: min(42vw, 460px);
+  cursor: grab;
+  touch-action: none;
+  animation: fu 9s ease-in-out infinite;
+}
+/* .qiu 那条 display:block 会盖掉 hidden 的默认样式，得单独关一次 */
+.qiu[hidden] { display: none; }
+.qiu-tip {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(207, 226, 245, 0.42);
+  white-space: nowrap;
+  pointer-events: none;
+}
+@keyframes fu {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
+}
+
+/* ---------- 关键数据 ---------- */
+.shu { padding: 40px 0 20px; }
+.biao-ti, .kuai h2, .wei h2 {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: #dcecff;
+}
+.biao-ti em, .kuai h2 em, .wei h2 em {
+  font-style: normal;
+  margin-right: 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  color: var(--zhu);
+  opacity: 0.75;
+}
+.shu-lie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 22px;
+  background: var(--xian);
+  border: 1px solid var(--xian);
+}
+.shu-ka {
+  padding: 20px 22px;
+  background: #070c14;
+}
+.shu-ka em {
+  display: block;
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(142, 166, 196, 0.8);
+}
+.shu-ka b {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #eef7ff;
+}
+
+/* ---------- 正文 ---------- */
+.kuai { padding: 40px 0 10px; max-width: 760px; }
+.kuai h2 { margin-bottom: 18px; }
+.kuai p {
+  font-size: 14.5px;
+  line-height: 2.15;
+  color: rgba(206, 223, 240, 0.92);
+  text-align: justify;
+}
+
+/* ---------- 冷知识 ---------- */
+.zhi {
+  position: relative;
+  margin: 46px 0 10px;
+  padding: 26px 30px 26px 34px;
+  border-left: 2px solid rgba(110, 231, 255, 0.5);
+  background: linear-gradient(90deg, rgba(110, 231, 255, 0.06), transparent 78%);
+}
+.zhi-tou {
+  font-size: 10.5px;
+  letter-spacing: 0.34em;
+  color: var(--zhu);
+  opacity: 0.85;
+}
+.zhi p + p, .zhi #leng {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 2.05;
+  color: #e2f0ff;
+}
+
+/* ---------- 位置标尺 ---------- */
+.wei { padding: 54px 0 0; }
+.wei-xian {
+  position: relative;
+  height: 34px;
+  margin: 30px 0 12px;
+  border-top: 1px solid rgba(120, 170, 220, 0.28);
+}
+.wei-sun, .wei-hai {
+  position: absolute;
+  top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(142, 166, 196, 0.75);
+}
+.wei-sun { left: 0; }
+.wei-hai { right: 0; }
+.wei-dian {
+  position: absolute;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--zhu);
+  box-shadow: 0 0 16px rgba(110, 231, 255, 0.9);
+}
+.wei-biao {
+  position: absolute;
+  top: -30px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #dff2ff;
+  white-space: nowrap;
+}
+.wei-zhu { font-size: 11.5px; color: rgba(142, 166, 196, 0.7); }
+
+/* ---------- 上下篇 ---------- */
+.xia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 60px 0 0;
+}
+.xia-ka {
+  padding: 22px 26px;
+  border: 1px solid var(--xian);
+  background: var(--ka);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.xia-ka:hover {
+  border-color: rgba(110, 231, 255, 0.5);
+  background: rgba(110, 231, 255, 0.06);
+  transform: translateY(-2px);
+}
+.xia-ka em {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: rgba(142, 166, 196, 0.75);
+}
+.xia-ka b {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+.xia-you { text-align: right; }
+
+/* ---------- 页脚 ---------- */
+.jiao {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 70px auto 0;
+  padding: 26px 38px 46px;
+  border-top: 1px solid rgba(110, 231, 255, 0.1);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(142, 166, 196, 0.62);
+}
+.jiao em {
+  font-style: normal;
+  margin-left: 8px;
+  font-size: 8.5px;
+  letter-spacing: 0.3em;
+  color: rgba(110, 231, 255, 0.6);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 900px) {
+  .ding { padding: 12px 18px; gap: 10px; }
+  .logo { font-size: 11px; }
+  .nei { padding: 0 20px; }
+  .tou { grid-template-columns: 1fr; min-height: 0; padding: 34px 0 20px; text-align: left; }
+  .qiu-kuang { order: -1; }
+  .qiu { width: min(74vw, 340px); }
+  .qiu3d { width: 100%; max-width: 340px; height: auto; aspect-ratio: 1 / 1; }
+  .qiu-tip { white-space: normal; width: 100%; text-align: center; }
+  .guang { width: min(88vw, 430px); }
+  .shu-lie { grid-template-columns: repeat(2, 1fr); }
+  .xia { grid-template-columns: 1fr; }
+  .xia-you { text-align: left; }
+  .jiao { padding: 22px 20px 40px; }
+}
+
+/* 球要像球：右上一点高光，左下压深，靠明暗界线立起来，而不是一张圆贴纸 */
+.qiu {
+  box-shadow:
+    inset -40px -32px 78px rgba(0, 0, 0, 0.82),
+    inset 26px 20px 76px rgba(255, 255, 255, 0.05),
+    0 0 90px rgba(110, 231, 255, 0.05);
+}
+.tou { min-height: 68vh; }
+
+/* body 上的 overflow-x:hidden 会把 body 变成滚动容器，顶栏的 sticky 会失灵；
+   换成 clip：一样不出横向滚动条，但不新建滚动容器 */
+body { overflow-x: clip; }
+
+/* 平滑滚动在无头截图里会卡住动画，也没人需要它；关掉更省事 */
+html { scroll-behavior: auto; }
+
+/* ===========================================================
+   第二十轮：把详情页做成能读的长文——导语、目录、参数表、年表、文献
+   =========================================================== */
+
+/* 导语：头图里那段正经的介绍 */
+.lead {
+  margin-top: 18px;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 2.05;
+  color: rgba(210, 228, 244, 0.86);
+  text-align: justify;
+}
+
+/* 两栏：左边目录，右边正文 */
+.wenzhang {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 58px;
+  align-items: start;
+  padding-bottom: 20px;
+}
+
+.mu {
+  position: sticky;
+  top: 96px;
+  padding-top: 42px;
+  border-left: 1px solid var(--xian);
+}
+.mu-ti {
+  padding-left: 18px;
+  margin-bottom: 14px;
+  font-size: 9.5px;
+  letter-spacing: 0.34em;
+  color: rgba(142, 166, 196, 0.6);
+}
+.mu a {
+  display: block;
+  padding: 5px 0 5px 18px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(160, 184, 208, 0.72);
+  transition: color 0.18s, border-color 0.18s;
+}
+.mu a b {
+  display: inline-block;
+  width: 22px;
+  font-weight: 400;
+  font-size: 10px;
+  color: rgba(110, 231, 255, 0.55);
+}
+.mu a:hover {
+  color: #dff2ff;
+  border-left-color: rgba(110, 231, 255, 0.7);
+}
+
+.zheng { min-width: 0; }
+
+/* 章节序号 */
+.kuai h2 .num, .biao-kuang h2 .num, .cankao h2 .num {
+  display: inline-block;
+  min-width: 30px;
+  margin-right: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: rgba(110, 231, 255, 0.6);
+  vertical-align: 2px;
+}
+
+/* 正文段落放宽一点行距，长文才读得下去 */
+.kuai { max-width: 720px; padding: 42px 0 10px; }
+.kuai p {
+  font-size: 14.5px;
+  line-height: 2.2;
+  color: rgba(206, 223, 240, 0.9);
+  text-align: justify;
+}
+
+/* 完整物理参数：一行一项，两栏对齐 */
+.biao-kuang { padding-top: 44px; }
+.biao-kuang h2 {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: #dcecff;
+  margin-bottom: 18px;
+}
+.biao-kuang h2 em {
+  font-style: normal;
+  margin-right: 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  color: var(--zhu);
+  opacity: 0.75;
+}
+.biao-ge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--xian);
+  border: 1px solid var(--xian);
+}
+.biao-hang {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 18px;
+  background: #070c14;
+}
+.biao-yao {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(142, 166, 196, 0.78);
+}
+/* 参数是奇数条时，最后一条横跨两列，不留一块空底 */
+.biao-hang:last-child:nth-child(odd) { grid-column: span 2; }
+.biao-zhi {
+  font-size: 13px;
+  color: #e6f3ff;
+  letter-spacing: 0.02em;
+}
+.biao-zhu {
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.95;
+  color: rgba(142, 166, 196, 0.62);
+}
+
+/* 探测史：一条竖线串起来的年表 */
+.shi {
+  list-style: none;
+  margin-top: 6px;
+  padding-left: 0;
+  border-left: 1px solid rgba(120, 170, 220, 0.22);
+}
+.shi li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  padding: 12px 0 12px 22px;
+}
+.shi li::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 21px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(110, 231, 255, 0.85);
+  box-shadow: 0 0 12px rgba(110, 231, 255, 0.6);
+}
+.shi b {
+  font-weight: 400;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: #8fe9ff;
+}
+.shi span {
+  font-size: 14px;
+  line-height: 1.95;
+  color: rgba(206, 223, 240, 0.9);
+}
+
+/* 参考文献 */
+.cankao { padding-top: 58px; max-width: 760px; }
+.cankao h2 {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: #dcecff;
+  margin-bottom: 18px;
+}
+.cankao h2 em {
+  font-style: normal;
+  margin-right: 12px;
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  color: var(--zhu);
+  opacity: 0.75;
+}
+.cankao ol { list-style: none; }
+.cankao li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(120, 170, 220, 0.1);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: rgba(198, 216, 234, 0.86);
+}
+.ck-hao {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(110, 231, 255, 0.66);
+}
+.ck-ti { color: #e2f0ff; }
+.ck-u {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: rgba(140, 190, 226, 0.7);
+  word-break: break-all;
+}
+a.ck-u:hover { color: var(--zhu); text-decoration: underline; }
+
+/* 窄屏：目录收掉，参数表变一列 */
+@media (max-width: 1000px) {
+  .wenzhang { grid-template-columns: 1fr; gap: 0; }
+  .mu { display: none; }
+  .biao-ge { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .lead { max-width: none; font-size: 13.5px; }
+  .shi li { grid-template-columns: 78px 1fr; gap: 10px; }
+  .biao-hang { grid-template-columns: 84px 1fr; }
+}
+
+/* 参数表里那句「地球的几倍」 */
+.biao-zhi .bi {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: rgba(110, 231, 255, 0.62);
+}
+
+/* ---------- 顶栏「画质」按钮 ---------- */
+.ding #btn-huazhi {
+  margin-left: auto;
+  padding: 5px 12px 4px;
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #9fe9ff;
+  background: rgba(110, 231, 255, 0.07);
+  border: 1px solid rgba(110, 231, 255, 0.28);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ding #btn-huazhi:hover {
+  color: #eafcff;
+  background: rgba(110, 231, 255, 0.15);
+  border-color: rgba(110, 231, 255, 0.55);
+}
+
+/* ---------- 每节末尾的引用号 ---------- */
+.yin-zhu {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(148, 172, 196, 0.72);
+}
+.yin-zhu a {
+  margin-left: 5px;
+  color: #6ee7ff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(110, 231, 255, 0.28);
+}
+.yin-zhu a:hover { color: #ffffff; }
+
+/* ---------- 切画质时的那行提示 ---------- */
+.hz-tishi {
+  position: fixed;
+  left: 50%;
+  bottom: 212px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 20px;
+  border: 1px solid rgba(110, 231, 255, 0.32);
+  border-radius: 3px;
+  background: rgba(6, 12, 20, 0.86);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s, bottom 0.55s;
+}
+.hz-tishi b {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #9fe9ff;
+}
+.hz-tishi span {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: rgba(190, 212, 232, 0.8);
+}
+.hz-tishi.out { opacity: 0; bottom: 222px; }
+
+/* ---------- 天体对比页 ---------- */
+.db-tou { padding: 24px 0 10px; }
+.db-tou h1 { font-size: 34px; letter-spacing: 0.04em; color: var(--wen); }
+.db-tou .lead { margin-top: 12px; }
+
+.db-xuan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  flex-wrap: wrap;
+}
+.db-xuan label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ruo);
+}
+.db-xuan select {
+  min-width: 220px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--wen);
+  background: rgba(12, 22, 34, 0.9);
+  border: 1px solid var(--xian);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.db-xuan select:hover { border-color: rgba(110, 231, 255, 0.45); }
+.db-cha { font-size: 11px; color: var(--zhu); letter-spacing: 0.2em; }
+
+.db-hua-kuang {
+  position: relative;
+  border: 1px solid var(--xian);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(24, 40, 62, 0.55), rgba(5, 8, 14, 0.96) 72%);
+  overflow: hidden;
+}
+#db-hua { display: block; width: 100%; height: 460px; cursor: grab; }
+#db-hua:active { cursor: grabbing; }
+.db-zhu {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  right: 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(190, 212, 232, 0.78);
+  letter-spacing: 0.04em;
+}
+
+.db-jie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 34px;
+  align-items: baseline;
+}
+.db-ka {
+  flex: 1 1 220px;
+  padding: 12px 14px;
+  border: 1px solid var(--xian);
+  border-radius: 5px;
+  background: var(--ka);
+}
+.db-ka b { display: block; font-size: 15px; color: var(--wen); font-weight: 500; }
+.db-ka span { display: block; margin-top: 4px; font-size: 12px; color: var(--zhu); font-variant-numeric: tabular-nums; }
+.db-ka em { display: block; margin-top: 6px; font-size: 10.5px; font-style: normal; color: var(--ruo); letter-spacing: 0.1em; }
+.db-chi {
+  flex: 1 1 100%;
+  font-size: 11px;
+  color: var(--ruo);
+  letter-spacing: 0.04em;
+}
+
+.db-biao-kuang { margin-bottom: 40px; }
+.db-biao {
+  margin-top: 14px;
+  border-top: 1px solid var(--xian);
+}
+.db-hang {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 10px;
+  padding: 9px 6px;
+  border-bottom: 1px solid rgba(120, 170, 220, 0.09);
+  font-size: 13px;
+  color: var(--wen);
+  font-variant-numeric: tabular-nums;
+}
+.db-hang span { color: var(--ruo); font-size: 12px; letter-spacing: 0.06em; }
+.db-hang b { font-weight: 400; }
+.db-tou-hang b { color: var(--zhu); font-size: 13px; letter-spacing: 0.08em; }
+
+@media (max-width: 720px) {
+  #db-hua { height: 300px; }
+  .db-tou h1 { font-size: 26px; }
+  .db-hang { grid-template-columns: 1fr 1fr; }
+  .db-hang span { grid-column: 1 / -1; }
+}
+
+/* ===========================================================
+   我的观测笔记（表单 + 列表）
+   颜色沿用本页变量：--zhu 青色强调、--wen 正文、--ruo 弱化、--ka 卡片底
+   =========================================================== */
+.biji {
+  margin: 60px 0 0;
+  padding-top: 34px;
+  border-top: 1px solid var(--xian);
+}
+.biji h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: .2em;
+  color: #dcecff;
+  margin: 0 0 4px;
+}
+.biji h2 .num { color: var(--zhu); font-size: 15px; }
+.biji h2 em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: var(--ruo);
+}
+.bj-zhu {
+  margin: 10px 0 22px;
+  color: var(--ruo);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 62em;
+}
+
+.bj-form {
+  background: var(--ka);
+  border: 1px solid var(--xian);
+  border-radius: 10px;
+  padding: 20px 22px 18px;
+  max-width: 720px;
+}
+.bj-hang { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.bj-hang label {
+  min-width: 82px;
+  color: var(--ruo);
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.bj-hang-wen { display: block; }
+.bj-hang-wen label { display: flex; justify-content: space-between; align-items: baseline; min-width: 0; margin-bottom: 8px; }
+.bj-shu { color: var(--ruo); font-size: 12px; letter-spacing: .04em; }
+.bj-shu.man { color: #ff9f7a; }
+
+.bj-form select,
+.bj-form textarea {
+  background: rgba(4, 10, 18, .72);
+  color: var(--wen);
+  border: 1px solid var(--xian);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+.bj-form select { min-width: 160px; }
+.bj-form textarea { width: 100%; resize: vertical; line-height: 1.8; min-height: 84px; }
+.bj-form select:focus,
+.bj-form textarea:focus {
+  outline: none;
+  border-color: rgba(110, 231, 255, .6);
+  box-shadow: 0 0 0 3px rgba(110, 231, 255, .12);
+}
+.bj-form.cuo textarea { border-color: rgba(255, 138, 110, .75); }
+
+.bj-cuo {
+  margin: 8px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  color: #ff9f7a;
+}
+.bj-anniu { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.bj-song,
+.bj-qing {
+  font: inherit;
+  font-size: 13px;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.bj-song {
+  border: 1px solid rgba(110, 231, 255, .55);
+  background: rgba(110, 231, 255, .12);
+  color: #d8fbff;
+}
+.bj-song:hover { background: rgba(110, 231, 255, .22); }
+.bj-qing {
+  border: 1px solid var(--xian);
+  background: transparent;
+  color: var(--ruo);
+}
+.bj-qing:hover { color: var(--wen); border-color: rgba(120, 170, 220, .38); }
+.bj-tip { font-size: 12px; color: #7ce3b0; }
+
+.bj-lie { list-style: none; margin: 22px 0 0; padding: 0; max-width: 720px; }
+.bj-kong { color: var(--ruo); font-size: 13px; padding: 14px 0; }
+.bj-tiao {
+  position: relative;
+  border-left: 2px solid rgba(110, 231, 255, .35);
+  padding: 10px 0 12px 16px;
+  margin-bottom: 14px;
+}
+.bj-tou {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--ruo);
+  letter-spacing: .04em;
+}
+.bj-tou b { color: var(--zhu); font-weight: normal; }
+.bj-wen { margin: 0; font-size: 14.5px; line-height: 1.95; color: var(--wen); word-break: break-word; }
+.bj-shan {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ruo);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.bj-shan:hover { color: #ff9f7a; border-bottom-color: rgba(255, 138, 110, .5); }
+
+@media (max-width: 720px) {
+  .bj-form { padding: 16px; }
+  .bj-hang { gap: 8px; }
+  .bj-hang label { min-width: 0; }
+  .bj-form select { width: 100%; }
+  .bj-song, .bj-qing { flex: 1 1 auto; }
+}
