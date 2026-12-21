@@ -555,6 +555,8 @@ canvas#changjing {
 
   #tishi { display: none; }
   #chumo { display: flex; }
+  /* 手机上一律放出方向轮盘：窄屏必是手指操作，别只靠 pointer:coarse 判 */
+  #yaogan { display: flex; }
 
   #zhunxin { opacity: 0.35; }
 }
@@ -562,6 +564,7 @@ canvas#changjing {
 /* 允许触控移动端显示操作按钮 */
 @media (hover: none) and (pointer: coarse) {
   #chumo { display: flex; }
+  #yaogan { display: flex; }
   #tishi { display: none; }
 }
 
