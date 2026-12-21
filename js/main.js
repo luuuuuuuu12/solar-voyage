@@ -412,6 +412,13 @@ var Youxi = (function () {
     neardist = juShi;
     sudu = Feichuan.sudu();
 
+    // 靠近某颗天体就把场景时间压慢 20 倍：不然它以 0.05 天/秒 也还在爬，
+    // 想绕着转一圈看细节根本追不上；飞远了自己恢复。
+    if (Shijie.jinFang) {
+      var man = (nearbody && juShi < Math.max(nearbody.shuju.r * 22, 40)) ? 0.05 : 1;
+      if (Shijie.jinFang() !== man) Shijie.jinFang(man);
+    }
+
     // 开着船的时候不弹卡片：停下来（或跃迁到站）再看。
     // 刚出生的那一刻也不算「停下来看」，不然一进页面就被卡片挡住地球
     if (sudu > 2) dongGuo = true;
