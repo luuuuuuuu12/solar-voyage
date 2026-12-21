@@ -17,7 +17,8 @@ var Shijie = (function () {
      不是装饰。默认从今天开始，每秒推进 6 天。 */
   var jinTian = new Date();
   var shiKe = window.Tianwen ? Tianwen.jd(jinTian.getFullYear(), jinTian.getMonth() + 1, jinTian.getDate()) : 0;
-  var suDu = 1;         // 每秒推进多少天
+  var suDu = 0.05;      // 每秒推进多少天（0.05 = 20 秒一天，原来 1 天/秒 实在太快，绕不了圈）
+  var jinFang = 1;      // 靠近天体时由 main.js 调低，让目标几乎停住，方便绕着看
   var tingZhu = false;
 
   /* ---------------- 大气辉光（菲涅尔着色器） ----------------
@@ -698,11 +699,13 @@ var Shijie = (function () {
           map: tu,
           normalMap: fa || null,
           normalScale: new THREE.Vector2(1, 1),
-          shininess: 2, specular: 0x0a0d12
+          // 跟详情页那颗球对齐参数，免得同一个天体在场景里发闷、在详情页里有光泽
+          shininess: 12, specular: 0x1b2733
         });
         if (!fa) { cai.bumpMap = tu; cai.bumpScale = Math.min(0.05, Math.max(0.004, d.r * 0.01)); }
         mesh = new THREE.Mesh(
-          new THREE.SphereGeometry(d.r, d.r > 4 ? 96 : 64, d.r > 4 ? 64 : 44),
+          // 段数也提到详情页那一档：大行星 128×80，其余 96×64
+          new THREE.SphereGeometry(d.r, d.r > 4 ? 128 : 96, d.r > 4 ? 80 : 64),
           cai
         );
       }
@@ -731,6 +734,8 @@ var Shijie = (function () {
       if (d.id === 'jinxing') mesh.add(zaoDaqi(d.r, 0xffd48a, 4.0, 1.16));
       if (d.id === 'huoxing') mesh.add(zaoDaqi(d.r, 0xffb189, 1.1, 1.07));
       if (d.id === 'tuxing') mesh.add(zaoDaqi(d.r, 0xffeccf, 2.2, 1.12));
+      // 土卫六是太阳系里唯一有浓雾大气的卫星，补一层橙雾才不像块石头
+      if (d.id === 'tuwei6') mesh.add(zaoDaqi(d.r, 0xff9d4d, 3.0, 1.10));
 
       // 土星环
       if (d.id === 'tuxing') {
@@ -782,7 +787,7 @@ var Shijie = (function () {
 
   /* ---------------- 每帧更新 ---------------- */
   function update(dt) {
-    if (!tingZhu && suDu) shiKe += suDu * dt;
+    if (!tingZhu && suDu) shiKe += suDu * jinFang * dt;
 
     for (var i = 0; i < list.length; i++) {
       var o = list[i];
@@ -861,6 +866,8 @@ var Shijie = (function () {
     shiJian: function () { return shiKe; },
     sheShiJian: function (j) { shiKe = j; },
     suDu: function (v) { if (v !== undefined) suDu = v; return suDu; },
+    // 观测减速：靠近某颗天体时把它压到 0.05，离开恢复 1
+    jinFang: function (f) { if (f !== undefined) jinFang = f; return jinFang; },
     tingZhu: function (b) { if (b !== undefined) tingZhu = b; return tingZhu; },
     taiyang: function () { return taiyangMesh; }
   };
