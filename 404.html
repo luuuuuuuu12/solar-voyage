@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 这条航线不存在 · 太阳系航行</title>
+<meta name="description" content="太阳系航行 · 找不到这个页面。回到首页，或者直接去 18 个可抵达天体中的任意一个。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --di: #05080e;
+    --wen: #e8f4ff;
+    --ruo: #8ea6c4;
+    --zhu: #6ee7ff;
+    --xian: rgba(120, 170, 220, .16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1000px 620px at 22% 12%, rgba(30, 70, 120, .32), transparent 68%),
+      radial-gradient(760px 520px at 82% 82%, rgba(20, 50, 90, .28), transparent 70%),
+      var(--di);
+    color: var(--wen);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 淡淡的星点：用两层极小的径向渐变铺，不依赖图片 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 12% 24%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 68% 18%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 34% 72%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1px 1px at 88% 64%, rgba(255,255,255,.45), transparent),
+      radial-gradient(1px 1px at 52% 42%, rgba(255,255,255,.35), transparent);
+    opacity: .8;
+  }
+  .ding {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 34px;
+    border-bottom: 1px solid var(--xian);
+    position: relative;
+    z-index: 2;
+  }
+  .logo { font-size: 15px; letter-spacing: .22em; }
+  .logo em {
+    display: block;
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: .34em;
+    color: var(--ruo);
+    margin-top: 4px;
+  }
+  .ding a {
+    color: var(--ruo);
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid var(--xian);
+    padding: 7px 16px;
+    border-radius: 5px;
+  }
+  .ding a:hover { color: var(--wen); border-color: rgba(110,231,255,.45); }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px 60px;
+    position: relative;
+    z-index: 2;
+  }
+  .dai { font-size: 11px; letter-spacing: .34em; color: var(--zhu); opacity: .85; }
+  h1 {
+    font-size: clamp(64px, 16vw, 150px);
+    font-weight: 200;
+    letter-spacing: .06em;
+    margin: 10px 0 0;
+    line-height: 1;
+    background: linear-gradient(180deg, #d9f7ff, #4fb8d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .fu { font-size: 15px; color: var(--wen); margin: 18px 0 0; letter-spacing: .06em; }
+  .shuo {
+    font-size: 13.5px;
+    color: var(--ruo);
+    line-height: 2;
+    max-width: 34em;
+    margin: 12px 0 0;
+  }
+  .niu { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+  .niu a {
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 11px 26px;
+    border-radius: 6px;
+    border: 1px solid rgba(110,231,255,.5);
+    background: rgba(110,231,255,.1);
+    color: #d8fbff;
+  }
+  .niu a.ci { border-color: var(--xian); background: transparent; color: var(--ruo); }
+  .niu a:hover { border-color: rgba(110,231,255,.8); }
+  .niu a.ci:hover { color: var(--wen); }
+  .lie { margin-top: 44px; width: min(100%, 760px); }
+  .lie p { font-size: 11px; letter-spacing: .28em; color: var(--ruo); margin: 0 0 14px; }
+  .lie ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .lie a {
+    text-decoration: none;
+    color: var(--ruo);
+    font-size: 12.5px;
+    border: 1px solid var(--xian);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+  .lie a:hover { color: var(--zhu); border-color: rgba(110,231,255,.45); }
+  footer {
+    border-top: 1px solid var(--xian);
+    padding: 16px 34px;
+    font-size: 11px;
+    color: #6d829c;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  footer a { color: #6d829c; }
+  :focus-visible { outline: 2px solid var(--zhu); outline-offset: 3px; }
+  @media (max-width: 620px) {
+    .ding { padding: 16px 18px; }
+    footer { padding: 14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ding">
+  <span class="logo">太阳系航行<em>SOLAR VOYAGE</em></span>
+  <a href="index.html">← 返回首页</a>
+</div>
+
+<main>
+  <p class="dai">404 · SIGNAL LOST</p>
+  <h1>404</h1>
+  <p class="fu">这条航线不存在</p>
+  <p class="shuo">
+    你打开的这个地址没有对应的页面——可能是链接敲错了，也可能是这颗天体已经不在图鉴里。
+    <br>太阳系里有 18 个能去的地方，从下面挑一个，或者直接回太阳重新起飞。
+  </p>
+
+  <div class="niu">
+    <a href="index.html">回太阳，重新起飞</a>
+    <a class="ci" href="index.html#tujian">打开天体图鉴</a>
+  </div>
+
+  <div class="lie">
+    <p>18 个可抵达天体</p>
+    <ul>
+      <li><a href="xingqiu.html?id=taiyang">太阳</a></li>
+      <li><a href="xingqiu.html?id=shuixing">水星</a></li>
+      <li><a href="xingqiu.html?id=jinxing">金星</a></li>
+      <li><a href="xingqiu.html?id=diqiu">地球</a></li>
+      <li><a href="xingqiu.html?id=huoxing">火星</a></li>
+      <li><a href="xingqiu.html?id=muxing">木星</a></li>
+      <li><a href="xingqiu.html?id=tuxing">土星</a></li>
+      <li><a href="xingqiu.html?id=tianwangxing">天王星</a></li>
+      <li><a href="xingqiu.html?id=haiwangxing">海王星</a></li>
+      <li><a href="xingqiu.html?id=yueqiu">月球</a></li>
+      <li><a href="xingqiu.html?id=huowei1">火卫一</a></li>
+      <li><a href="xingqiu.html?id=muwei1">木卫一</a></li>
+      <li><a href="xingqiu.html?id=muwei2">木卫二</a></li>
+      <li><a href="xingqiu.html?id=muwei3">木卫三</a></li>
+      <li><a href="xingqiu.html?id=muwei4">木卫四</a></li>
+      <li><a href="xingqiu.html?id=tuwei6">土卫六</a></li>
+      <li><a href="xingqiu.html?id=tianwei3">天卫三</a></li>
+      <li><a href="xingqiu.html?id=haiwei1">海卫一</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <span>Web 前端技术 · 期末项目</span>
+  <span><a href="duibi.html">天体对比</a> · <a href="guocheng.html">设计过程</a> · <a href="banquan.html">版权与素材</a></span>
+</footer>
+
+</body>
+</html>
