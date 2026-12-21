@@ -36,11 +36,14 @@ var Shijie = (function () {
         'varying vec3 vFa;',
         'varying vec3 vShi;',
         'varying vec3 vWei;',
+        'varying vec3 vZhong;',
         'void main() {',
         '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
         '  vFa = normalize(normalMatrix * normal);',
         '  vShi = normalize(-mv.xyz);',
         '  vWei = mv.xyz;',
+        // 球心在视图空间的位置：片元着色器里拿不到 modelViewMatrix，只能在这里算好传下去
+        '  vZhong = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;',
         '  gl_Position = projectionMatrix * mv;',
         '}'
       ].join('\n'),
@@ -50,12 +53,14 @@ var Shijie = (function () {
         'uniform float rNei;',
         'uniform float rWai;',
         'varying vec3 vWei;',
+        'varying vec3 vZhong;',
         'void main() {',
-        '  vec3 zhong = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;',
-        '  float ju = length(cross(normalize(zhong), vWei));',
+        // 视线方向（相机在原点）到球心的垂距：边缘一圈最亮，越往外越淡
+        '  vec3 dir = normalize(vWei);',
+        '  float ju = length(cross(dir, vZhong));',
         '  float a = 1.0 - smoothstep(rNei, rWai, ju);',
-        '  a = pow(clamp(a, 0.0, 1.0), 2.6);',
-        '  gl_FragColor = vec4(yanse, a * qiangdu * 0.18);',
+        '  a = pow(clamp(a, 0.0, 1.0), 5.0);',
+        '  gl_FragColor = vec4(yanse, a * qiangdu * 0.04);',
         '}'
       ].join('\n'),
       transparent: true,
