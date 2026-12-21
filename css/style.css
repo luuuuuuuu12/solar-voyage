@@ -1802,3 +1802,115 @@ body.ting #shijian { opacity: 0 !important; visibility: hidden !important; point
     border-top: 1px solid rgba(120, 170, 220, .22);
   }
 }
+
+/* ===========================================================
+   手机竖屏重排（≤680px）
+   原来只做了"藏东西"（星图、时间轴、提示行），顶栏和首页导航没重排，
+   在 500px 以下菜单会挤成两行、搜索框压住标题、按钮跑出屏幕。
+   这一段把它们改成竖着排，不动桌面布局。
+   =========================================================== */
+@media (max-width: 680px) {
+  /* ---- 驾驶舱顶栏：只留返回、标题、声音、画质 ---- */
+  #dingbu {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .biaoti {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  /* 航速/最近天体/距离/帧率/绘制 五格在小屏上挤成一团，只收这五格，
+     声音、画质两个按钮要留着（它们和 .xiang 在同一个 .zhuangtai 里） */
+  .zhuangtai .xiang { display: none; }
+  .zhuangtai { gap: 6px; margin-left: auto; padding: 0; }
+  #btn-shengyin,
+  #btn-huazhi {
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- 首页导航：标题一行、菜单横向可滑、搜索独占一行 ---- */
+  .jie-dao {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .jie-logo { font-size: 12px; }
+  .jie-logo em { display: none; }
+  .jie-sou {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+  }
+  .jie-sou input {
+    width: 100%;
+    font-size: 12px;
+  }
+  .jie-caidan {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .jie-caidan::-webkit-scrollbar { display: none; }
+  .jie-caidan li { flex: none; }
+  .jie-caidan button,
+  .jie-caidan a {
+    padding: 7px 9px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ---- 首页标题区：缩字号、垫一层暗底、按钮整行 ---- */
+  .jie-nei { padding: 18px 16px 26px; }
+  /* 星球球体贴着文字时白字读不清，加一层很淡的径向暗底 */
+  .jie-nei::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(72% 46% at 50% 42%, rgba(3, 8, 15, 0.82), rgba(3, 8, 15, 0.45) 55%, rgba(3, 8, 15, 0) 78%);
+  }
+  .jie-fu { font-size: 10px; letter-spacing: 0.3em; }
+  .jie-ti {
+    margin-top: 10px;
+    font-size: clamp(30px, 10.5vw, 44px);
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+  }
+  .jie-en {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+  }
+  .jie-xian { margin: 16px auto 12px; }
+  .jie-dan {
+    font-size: 12.5px;
+    line-height: 1.85;
+    text-align: center;
+  }
+  .jie-dan br { display: none; }
+  .jie-niu {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  #btn-jinru,
+  #btn-tujian {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+  /* 键盘提示在手机上没有意义 */
+  .jie-jian { display: none; }
+  .jie-xia { margin-top: 14px; font-size: 10px; }
+}
