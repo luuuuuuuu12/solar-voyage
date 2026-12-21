@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 部署后把下面的 https://你的用户名.github.io/solar-voyage/ 整体替换成你的真实地址 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://你的用户名.github.io/solar-voyage/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://你的用户名.github.io/solar-voyage/duibi.html</loc><priority>0.8</priority></url>
+  <url><loc>https://你的用户名.github.io/solar-voyage/guocheng.html</loc><priority>0.7</priority></url>
+  <url><loc>https://你的用户名.github.io/solar-voyage/guanyu.html</loc><priority>0.6</priority></url>
+  <url><loc>https://你的用户名.github.io/solar-voyage/banquan.html</loc><priority>0.4</priority></url>
+  <url><loc>https://你的用户名.github.io/solar-voyage/xingqiu.html</loc><priority>0.5</priority></url>
+</urlset>
