@@ -405,6 +405,61 @@ canvas#changjing {
 #chumo button:active { background: rgba(110, 231, 255, 0.25); }
 #chumo button#btn-sha { width: 52px; height: 52px; font-size: 11px; }
 
+/* ---------- 方向轮盘（左手）：拖哪儿船就往哪儿转 ----------
+   和右边三个按钮一样，桌面不出现，只在触屏设备上放出来。
+   touch-action:none 是为了推摇杆时页面别跟着滚。            */
+#yaogan {
+  position: fixed;
+  left: var(--s16);
+  bottom: 120px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 6;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#yaogan .yao-pan {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 1px solid var(--xian);
+  background: radial-gradient(circle at 50% 50%, rgba(110, 231, 255, 0.10) 0%, rgba(6, 10, 18, 0.5) 72%);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 26px rgba(110, 231, 255, 0.08);
+}
+/* 里面一圈虚线，给个「回中」的参照 */
+#yaogan .yao-pan::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 1px dashed rgba(110, 231, 255, 0.16);
+}
+#yaogan .yao-tou {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(110, 231, 255, 0.55);
+  background: radial-gradient(circle at 40% 35%, rgba(110, 231, 255, 0.36), rgba(110, 231, 255, 0.12) 70%);
+  box-shadow: 0 0 18px rgba(110, 231, 255, 0.35);
+  transition: transform 0.06s linear;
+}
+#yaogan .yao-zi {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ci);
+  opacity: 0.75;
+}
+#yaogan.zai-dong .yao-tou { transition: none; }
+
 /* ---------- 加载遮罩 ---------- */
 #jiazai {
   position: fixed;
@@ -873,7 +928,8 @@ body.ting #tishi,
 body.ting #zhunxin,
 body.ting #panel,
 body.ting #biaoqian,
-body.ting #chumo {
+body.ting #chumo,
+body.ting #yaogan {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -1771,6 +1827,8 @@ body.ting #shijian { opacity: 0 !important; visibility: hidden !important; point
 @media (pointer: coarse) {
   /* 只要是手指操作，就把前进/加速/刹车放出来 */
   #chumo { display: flex; }
+  /* 左手方向轮盘，右手推进 */
+  #yaogan { display: flex; }
   #btn-fanhui,
   #btn-shengyin,
   #btn-huazhi,
@@ -1932,5 +1990,19 @@ body.ting #shijian { opacity: 0 !important; visibility: hidden !important; point
   #chumo button#btn-sha {
     width: 48px;
     height: 48px;
+  }
+  /* 轮盘跟按钮同一水平线，左右各占一边 */
+  #yaogan {
+    left: 10px;
+    bottom: 216px;
+  }
+  #yaogan .yao-pan {
+    width: 104px;
+    height: 104px;
+  }
+  #yaogan .yao-tou {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
   }
 }
