@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 部署后把下面这一行的域名换成你自己的，与 sitemap.xml 里一致
-Sitemap: https://你的用户名.github.io/solar-voyage/sitemap.xml
+Sitemap: https://luuuuuuuu12.github.io/solar-voyage/sitemap.xml
