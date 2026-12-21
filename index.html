@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>太阳系航行 · SOLAR VOYAGE</title>
+<meta name="description" content="纯前端的 3D 太阳系科普站：开飞船从太阳出发，18 个可抵达天体，靠近弹科普卡；行星走真轨道，可拖时间轴看任意一天的太阳系。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="太阳系航行 · SOLAR VOYAGE">
+<meta property="og:description" content="开飞船逛太阳系：18 个天体、真轨道与时间轴、能拖 360° 的星球、天体对比。双击即开，零外部请求。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guidao.css">
+</head>
+<body>
+
+<!-- 3D 主画布：整个网站就是这一个场景 -->
+<canvas id="changjing"></canvas>
+
+<!-- 星球名称标签层（由 JS 投影坐标生成） -->
+<div id="biaoqian"></div>
+
+<!-- 顶部状态栏 -->
+<header id="dingbu">
+  <button id="btn-fanhui" title="回到首页">← 返回首页</button>
+  <div class="biaoti">太阳系航行<span>SOLAR VOYAGE</span></div>
+  <div class="zhuangtai">
+    <div class="xiang"><span class="t">航速</span><b id="sudu">0</b><span class="u">u/s</span></div>
+    <div class="xiang"><span class="t">最近天体</span><b id="mubiao">—</b></div>
+    <div class="xiang"><span class="t">距离</span><b id="juli">—</b></div>
+    <div class="xiang"><span class="t">帧率</span><b id="zhenlv">60</b></div>
+    <div class="xiang"><span class="t">绘制</span><b id="huizhi">—</b></div>
+    <button id="btn-shengyin" title="声音开关（M）">声音 开</button>
+    <button id="btn-huazhi" title="切换画质：高 / 中 / 低">画质 高</button>
+  </div>
+</header>
+
+<!-- 左侧：俯视星图 -->
+<section id="xingtu">
+  <h2>星图<span>STAR MAP</span></h2>
+  <canvas id="xiaoditu" width="360" height="360"></canvas>
+  <div class="tuli">
+    <span><i class="dian chuan"></i>飞船</span>
+    <span><i class="dian mubiao"></i>天体</span>
+  </div>
+</section>
+
+<!-- 右侧：星球科普面板 -->
+<aside id="panel" class="yin">
+  <div class="panel-tou">
+    <div class="panel-ming">
+      <h2 id="p-name">地球</h2>
+      <p id="p-en">EARTH</p>
+    </div>
+    <button id="p-close" title="关闭">×</button>
+  </div>
+  <div class="panel-lei">
+    <span id="p-lei">岩石行星</span>
+    <span id="p-au">距日 1.00 AU</span>
+  </div>
+  <section>
+    <h3>起源</h3>
+    <p id="p-qiyuan"></p>
+  </section>
+  <section>
+    <h3>特点</h3>
+    <p id="p-tedian"></p>
+  </section>
+  <section>
+    <h3>关键数据</h3>
+    <dl id="p-shuju"></dl>
+  </section>
+  <section class="kuang">
+    <h3>你知道吗</h3>
+    <p id="p-leng"></p>
+  </section>
+</aside>
+
+<!-- 底部：跃迁航线 -->
+<nav id="hangxian"></nav>
+
+<!-- 左下：时间轴。行星位置按 JPL J2000 根数解算，滑杆拨到哪天就是哪天 -->
+<section id="shijian">
+  <div class="sj-ding">
+    <span class="sj-biao">场景时间</span>
+    <b id="sj-riqi">2026 年 12 月 21 日</b>
+  </div>
+  <input type="range" id="sj-hua" min="0" max="18628" value="9857" step="1" aria-label="时间轴">
+  <div class="sj-di">
+    <button id="sj-zan" type="button">暂停</button>
+    <button id="sj-jintian" type="button">今天</button>
+    <span class="sj-su">
+      <button type="button" data-su="1" class="on">1×</button>
+      <button type="button" data-su="6">6×</button>
+      <button type="button" data-su="30">30×</button>
+    </span>
+  </div>
+  <p class="sj-zhu">每秒 <b id="sj-tianshu">1</b> 天 · 锁鼠标时 <b>T</b> 暂停、<b>[ ]</b> 跳 30 天</p>
+</section>
+
+<p id="tishi">点击画面锁定鼠标 · W/S 推进 · 鼠标转向 · A/D 滚转 · Q/E 平移 · Shift 加速 · 空格刹车 · 1-9 跃迁 · P 画质 · M 声音 · O 出图 · T 时间 · H 操作说明 · 左上角按钮或 B 键返回首页</p>
+
+<!-- 准星 -->
+<div id="zhunxin"></div>
+
+<!-- 操作说明 -->
+<section id="bangzhu" class="yin">
+  <div class="bang-tou">
+    <h2>操作说明</h2>
+    <button class="tan-guan" data-guan="bangzhu" aria-label="关闭">×</button>
+  </div>
+  <ul>
+    <li><b>鼠标</b>移动：改变飞船朝向（先点击画面锁定鼠标）</li>
+    <li><b>W / S</b>：主引擎前进 / 反向推进</li>
+    <li><b>A / D</b>：左右滚转（机身翻转）</li>
+    <li><b>Q / E</b>：左右平移</li>
+    <li><b>Shift</b>：加力冲刺　<b>空格</b>：紧急制动</li>
+    <li><b>1 – 9</b>：跃迁到太阳、水星…海王星</li>
+    <li><b>Esc</b>：松开鼠标　<b>H</b>：显示 / 隐藏本说明</li>
+    <li><b>G</b>：打开 / 关闭轨道总览（2D 轨道图）</li>
+    <li><b>P</b>：切换画质（高 / 中 / 低）。低档省显卡：球体少切几刀、星点变少、关掉大气辉光和泛光。鼠标锁着点不到顶栏按钮，就用 P</li>
+    <li><b>M</b>：开关声音（引擎、跃迁、界面）　<b>O</b>：把当前画面存成 PNG</li>
+    <li><b>T</b>：时间轴暂停 / 继续　<b>[</b> <b>]</b>：场景时间前后跳 30 天</li>
+    <li>靠近任意天体到一定距离，会自动弹出该天体的科普卡片</li>
+    <li><b>B</b> 或左上角「← 返回首页」：随时回到标题屏，船停在原地，再进去接着开</li>
+  </ul>
+  <p class="bei">距离与大小为观赏做了压缩，不是真实比例。</p>
+</section>
+
+<!-- 移动端触控按钮 -->
+<div id="chumo" class="yin">
+  <button id="btn-qian">前进</button>
+  <button id="btn-chong">加速</button>
+  <button id="btn-sha">刹车</button>
+</div>
+
+<!-- 主界面：一块正经的首页，有导航、标题、图鉴和关于 -->
+<div id="zhujie" class="yin">
+
+  <nav class="jie-dao">
+    <div class="jie-logo">太阳系航行<em>SOLAR VOYAGE</em></div>
+    <ul class="jie-caidan">
+      <li><button data-kai="shouye" class="on">首页</button></li>
+      <li><button data-kai="tujian">天体图鉴</button></li>
+      <li><button data-kai="guidao">轨道总览</button></li>
+      <li><a href="duibi.html">天体对比</a></li>
+      <li><a href="guocheng.html">设计过程</a></li>
+      <li><button data-kai="bangzhu">操作说明</button></li>
+      <li><button data-kai="guanyu">关于</button></li>
+    </ul>
+    <!-- 右边原来是「开始星际航行」按钮，现在换成搜索：输名字就能直奔那颗星 -->
+    <div class="jie-sou">
+      <i class="sou-jing"></i>
+      <input id="sou-kuang" type="text" placeholder="搜索天体 · 地球 / huoxing" autocomplete="off" spellcheck="false">
+      <div class="sou-lie" id="sou-lie"></div>
+    </div>
+  </nav>
+
+  <div class="jie-gun">
+    <div class="jie-nei">
+      <p class="jie-fu">去 探 索</p>
+      <h1 class="jie-ti">太阳系航行</h1>
+      <p class="jie-en">TO EXPLORE THE SOLAR SYSTEM</p>
+      <div class="jie-xian"></div>
+      <p class="jie-dan">驾驶一艘飞船，从太阳出发，掠过八大行星与九颗卫星，<br>穿过小行星带与柯伊伯带，一直飞到日球层顶和奥尔特云。</p>
+      <div class="jie-niu">
+        <button id="btn-jinru">开始星际航行</button>
+        <button id="btn-tujian" class="ci">查看天体图鉴</button>
+      </div>
+      <p class="jie-jian">W / S 推进 · 鼠标转向 · Shift 加力 · 空格刹车 · 1–9 跃迁</p>
+      <p class="jie-xia">向下滚动<em>SCROLL</em></p>
+    </div>
+
+    <!-- 第二屏：一颗恒星有多大（原来是 KEPU 三个字母的空壳板，改成真数字） -->
+    <section class="pian pian-kepu">
+      <div class="pian-zi">
+        <p class="pian-fu">先看一颗恒星</p>
+        <h2 class="pian-ti">139 万公里</h2>
+        <p class="pian-en">THE SUN · 109 EARTHS ACROSS</p>
+        <p class="pian-dan">太阳的直径。本站 1 单位 = 9000 公里，所以太阳的半径是 40 单位，
+          地球只有 0.71——把它俩摆在一起，地球是太阳旁边的一粒沙。</p>
+      </div>
+    </section>
+
+    <!-- 第三屏：九张天体卡，点开就直接跃迁 -->
+    <section class="pian pian-ka">
+      <div class="pian-tou">
+        <h3>一眼九颗<em>ONE LOOK</em></h3>
+        <p>太阳和八大行星，按离太阳由近到远排。点开任意一张，飞船会直接跃迁过去，站近了看。</p>
+      </div>
+      <div class="ka-lie" id="jie-ka"></div>
+    </section>
+
+    <!-- 第四屏：真实尺寸条，按公里画。卫星缩进挂在母星下面 -->
+    <section class="pian pian-chi">
+      <div class="pian-tou">
+        <h3>真实尺寸<em>TRUE SCALE</em></h3>
+        <p>横条按真实直径（公里）画，不是示意图。看地球那一行——它只有六个像素宽，
+          月球两个。这就是为什么飞到行星附近，飞船会突然显得很小。</p>
+      </div>
+      <div class="chi-lie" id="jie-chi"></div>
+      <p class="fen-wei">再往外就没有落脚点了——柯伊伯带、日球层顶、奥尔特云只在星图上画成三圈。
+        <button class="fen-kai" data-kai="guidao">打开轨道总览 →</button>
+      </p>
+    </section>
+
+    <!-- 第五屏：出发（按钮换成「点火」，跟首屏的「开始星际航行」不再重复） -->
+    <section class="pian pian-chu">
+      <div class="pian-zi">
+        <p class="pian-fu">看完了</p>
+        <h2 class="chu-ti">现在出发</h2>
+        <p class="pian-en">READY FOR LAUNCH</p>
+        <button id="btn-chufa">点火</button>
+      </div>
+    </section>
+
+    <!-- 底部：参考「太阳系科普」的收尾页，三列 + 一条版权 -->
+    <footer class="jie-jiao">
+      <div class="jiao-lie">
+        <h4>探索<em>EXPLORE</em></h4>
+        <ul class="jiao-lian">
+          <li><button data-kai="tujian">天体图鉴 · 18 个目标</button></li>
+          <li><button data-kai="guidao">轨道总览 · 会动的太阳系</button></li>
+          <li><a class="jiao-lian-a" href="duibi.html">天体对比 · 真实半径并排看</a></li>
+          <li><a class="jiao-lian-a" href="guocheng.html">设计过程 · 九张任务卡的答卷</a></li>
+          <li><button data-kai="bangzhu">操作说明 · 怎么开这艘船</button></li>
+          <li><button data-kai="guanyu">关于本站 · 用了什么技术</button></li>
+          <li><a class="jiao-lian-a" href="banquan.html">版权与素材 · 每一张图哪来的</a></li>
+        </ul>
+      </div>
+
+      <div class="jiao-lie">
+        <h4>关于<em>ABOUT</em></h4>
+        <p>一个纯前端的太阳系科普网站：没有服务器、没有构建工具，没有一张外部请求，双击 <b>index.html</b> 就能飞。</p>
+        <p>第三人称驾驶，自由飞或一键跃迁；靠近天体停下来，弹出它的科普卡片。</p>
+      </div>
+
+      <div class="jiao-lie">
+        <h4>素材<em>CREDITS</em></h4>
+        <p>行星影像：Solar System Scope（CC BY 4.0），原始数据来自 NASA / JPL / Cassini / Juno / MESSENGER。</p>
+        <p>地球：NASA Blue Marble / Black Marble、云合成图、SRTM 高程。渲染：Three.js r147（MIT）。</p>
+      </div>
+
+      <div class="jiao-di">
+        <span>太阳系航行<em>SOLAR VOYAGE</em></span>
+        <span>18 个可抵达天体 · 1 AU → 10 万 AU</span>
+        <span>Web 前端技术 · 期末项目</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 天体图鉴：点哪个就直接跃迁过去 -->
+  <section id="tujian" class="jie-tan yin">
+    <div class="tan-tou">
+      <h2>天体图鉴<span>CATALOG</span></h2>
+      <button class="tan-guan" data-guan="tujian">×</button>
+    </div>
+    <div class="tan-shen" id="tujian-lie"></div>
+    <p class="tan-jiao">点任意一项，飞船会直接跃迁过去，并弹出这颗天体的科普卡片。</p>
+  </section>
+
+  <!-- 关于 -->
+  <section id="guanyu" class="jie-tan yin">
+    <div class="tan-tou">
+      <h2>关于<span>ABOUT</span></h2>
+      <button class="tan-guan" data-guan="guanyu">×</button>
+    </div>
+    <div class="tan-shen">
+      <p class="gy-wen">这是一个纯前端的太阳系科普网站：没有服务器、没有构建工具，双击 <b>index.html</b> 就能跑。</p>
+      <p class="gy-wen">飞船是第三人称驾驶的，可以自由飞，也可以一键跃迁；靠近天体停下来会弹出它的科普卡片，从太阳一直介绍到奥尔特云。</p>
+      <dl class="gy-biao">
+        <div><dt>渲染</dt><dd>Three.js r147（本地引入，不用 CDN 和 ES module）</dd></div>
+        <div><dt>贴图</dt><dd>行星、太阳、月球、土星环都是实拍影像（2K，base64 内嵌）；九颗卫星由 canvas 逐像素算出来</dd></div>
+        <div><dt>着色</dt><dd>一个通用着色器管八颗行星：同一张图既当颜色又当高度掰法线，按天体调晨昏线软硬和饱和度</dd></div>
+        <div><dt>地球</dt><dd>实拍影像 + 专属着色器（昼夜过渡、城市灯、海面反光、边缘大气）</dd></div>
+        <div><dt>影像</dt><dd>Solar System Scope 2K 行星图（CC BY 4.0，原始影像出自 NASA / JPL / Cassini / Juno / MESSENGER）；地球为 NASA Blue Marble / Black Marble、云合成图、SRTM 高程（公有领域）</dd></div>
+        <div><dt>画质</dt><dd>手写泛光管线（离屏缓冲 + 亮度阈值 + 两次高斯）</dd></div>
+        <div><dt>天体</dt><dd>太阳 + 8 颗行星 + 9 颗卫星，共 18 个可停靠目标</dd></div>
+        <div><dt>尺度</dt><dd>内太阳系按 1 单位 = 9000 公里，外太阳系压缩示意</dd></div>
+        <div><dt>课程</dt><dd>Web 前端技术 · 期末项目</dd></div>
+      </dl>
+      <p class="gy-wen" style="margin-top:18px"><a href="guanyu.html" style="color:#6ee7ff;border-bottom:1px solid rgba(110,231,255,0.4)">完整的取舍说明 →</a>（尺度为什么砍太阳、飞船为什么放大、贴图为什么内嵌、哪些还没做）</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- 轨道总览：一张会动的太阳系轨道图，点天体直接跃迁 -->
+<section id="guidao" class="yin">
+  <div class="gd-tou">
+    <div class="gd-biaoti">
+      <h2>轨道总览<span>ORBITAL OVERVIEW</span></h2>
+      <p>太阳系及八大行星 · 点任意天体，飞船直接跃迁过去</p>
+    </div>
+    <button class="tan-guan" data-guan="guidao">×</button>
+  </div>
+
+  <div class="gd-shen">
+    <div class="gd-zuo">
+      <canvas id="gd-hua"></canvas>
+      <p class="gd-zhu">轨道数据参考 NASA / JPL 近似值 · 距离为对数压缩，行星大小为观赏放大</p>
+    </div>
+
+    <aside class="gd-you">
+      <section class="gd-kuai">
+        <h3>公转速度<span>TIME SCALE</span></h3>
+        <div class="gd-su">
+          <input type="range" id="gd-su" min="0.1" max="3" step="0.1" value="0.3">
+          <b id="gd-su-zhi">0.3×</b>
+        </div>
+        <button id="gd-zanting" class="gd-niu">暂停</button>
+      </section>
+
+      <section class="gd-kuai">
+        <h3>行星类型<span>点击看节奏差异</span></h3>
+        <div class="gd-pai">
+          <button class="gd-xuan on" data-tai="quan">全部</button>
+          <button class="gd-xuan" data-tai="lei">类地行星</button>
+          <button class="gd-xuan" data-tai="ju">巨行星</button>
+          <button class="gd-xuan" data-tai="yuan">远日行星</button>
+        </div>
+        <p class="gd-shuo">内圈跑得快、外圈跑得慢：越远的行星公转一圈越久（开普勒第三定律）。</p>
+      </section>
+
+      <section class="gd-kuai">
+        <h3>八大行星共性<span>COMMON FEATURES</span></h3>
+        <div class="gd-pai">
+          <button class="gd-xuan" data-xing="xiang">同向性</button>
+          <button class="gd-xuan" data-xing="mian">共面性</button>
+          <button class="gd-xuan" data-xing="yuan">近圆性</button>
+        </div>
+        <p class="gd-shuo" id="gd-zhushi">点一下上面的词，图里会把对应的特征标出来。</p>
+      </section>
+
+      <section class="gd-kuai">
+        <h3>实时数据<span>LIVE</span></h3>
+        <dl class="gd-shuju">
+          <div><dt>模拟状态</dt><dd id="gd-d1">运行中</dd></div>
+          <div><dt>仿真时间</dt><dd id="gd-d2">0.00 太阳年</dd></div>
+          <div><dt>约合历时</dt><dd id="gd-d3">0 地球日</dd></div>
+          <div><dt>时间流速</dt><dd id="gd-d4">0.3x</dd></div>
+          <div><dt>演示历时</dt><dd id="gd-d5">0 秒</dd></div>
+          <div><dt>取景距离</dt><dd>340 示意单位</dd></div>
+          <div><dt>相机视角</dt><dd>俯视 62° · 方位 45°</dd></div>
+          <div><dt>焦点天体</dt><dd id="gd-d6">—</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- 加载遮罩 -->
+<div id="jiazai">
+  <div class="logo">太阳系航行<span>SOLAR VOYAGE</span></div>
+  <div class="jindu"><i id="jindu-tiao"></i></div>
+  <p id="jindu-wen">正在生成星球纹理…</p>
+</div>
+
+<!-- 依赖与模块，顺序不能乱 -->
+<script src="vendor/three.min.js"></script>
+<script src="js/huazhi.js"></script>
+<script src="js/data.js"></script>
+<script src="js/tianwen.js"></script>
+<script src="js/texture.js"></script>
+<script src="js/textures-earth.js"></script>
+<script src="js/textures-planets.js"></script>
+<script src="js/weixing.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/shengyin.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/guidao.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shijian.js"></script>
+<script src="js/wuzhangai.js"></script>
+</body>
+</html>
