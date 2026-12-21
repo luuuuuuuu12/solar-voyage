@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于本站 · 太阳系航行</title>
+<meta name="description" content="关于《太阳系航行》：尺度为什么砍太阳、飞船为什么放大、贴图为什么内嵌、哪些地方故意没按真实值画。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/xingqiu.css">
+</head>
+<body>
+
+<div class="ding">
+  <a class="fan" href="index.html">← 返回首页</a>
+  <span class="logo">太阳系航行<em>SOLAR VOYAGE</em></span>
+  <span class="hao-ding">关于 / ABOUT</span>
+</div>
+
+<main class="nei">
+
+  <section class="tou" style="grid-template-columns:1fr;min-height:0;padding:70px 0 10px">
+    <div class="tou-wen">
+      <p class="hao">关于本站</p>
+      <h1 style="font-size:56px;font-weight:200;letter-spacing:0.12em">取舍说明</h1>
+      <p class="ying">DESIGN NOTES</p>
+      <p class="lei">纯前端 · 免构建 · 双击即开</p>
+      <p class="lead" style="max-width:720px">这个站点里所有看起来「不太对」的地方，基本都是故意的。下面把每一处妥协摊开写清楚：改了什么、为什么改、如果按真实值画会变成什么样。答辩时被问到哪一条，翻到对应那一节就行。</p>
+    </div>
+  </section>
+
+  <div class="wenzhang">
+
+    <aside class="mu">
+      <p class="mu-ti">本页目录</p>
+      <a href="#p-01"><b>01</b>尺度</a>
+      <a href="#p-02"><b>02</b>飞船</a>
+      <a href="#p-03"><b>03</b>贴图</a>
+      <a href="#p-04"><b>04</b>没有模型文件</a>
+      <a href="#p-05"><b>05</b>详情页那颗球</a>
+      <a href="#p-06"><b>06</b>性能</a>
+      <a href="#p-07"><b>07</b>数据与文献</a>
+      <a href="#p-08"><b>08</b>已知限制</a>
+      <a href="#p-biao">技术栈</a>
+    </aside>
+
+    <article class="zheng">
+
+      <section class="kuai" id="p-01">
+        <h2><span class="num">01</span><em>SCALE</em>尺度：为什么太阳被砍到 40</h2>
+        <p>全站只有一把尺子：1 个场景单位 = 9000 公里。按这把尺子，太阳半径应该是 77 单位、木星 7.8、地球 0.71，这些都是照真实半径除出来的，一点没动。</p>
+        <p>问题是水星轨道只有 130 单位。太阳按 77 画，直径就是 154 单位——比水星轨道还宽，画面里只剩一团火球把内行星全盖住。所以太阳单独特批为 40 单位（仍是木星的 5 倍），并靠临边昏暗和日晕去表达「它很大」。这一处是全站唯一没有按真实比例画的天体。</p>
+        <p>轨道距离整体外扩过：水星 130 → 海王星 3600。按真实 AU 摆，外行星会挤成一团；外扩之后既跑得开，又能一眼看出「越往外越稀」。卫星的轨道半径同样压缩——真实的月球在地球 60 个地球半径之外，按比例画会直接跑出视野。</p>
+      </section>
+
+      <section class="kuai" id="p-02">
+        <h2><span class="num">02</span><em>SHIP</em>飞船：为什么它比行星还大</h2>
+        <p>飞船模型缩放后全长约 0.106 单位，也就是 950 米级——比真实的空间站大两个数量级。按真实尺寸（几百米），在这个尺度下只有不到一个像素，第三人称视角根本看不见自己的船。</p>
+        <p>这是所有太空游戏都要做的取舍：相机要能看见飞船，飞船就必须被放大。所以飞船按「游戏化」处理，但星球之间的比例一个都没动——你看到的「地球比飞船大很多」是真的，「飞船比真实飞船大很多」也是真的。</p>
+      </section>
+
+      <section class="kuai" id="p-03">
+        <h2><span class="num">03</span><em>TEXTURES</em>贴图：为什么全部塞进 JS</h2>
+        <p>正常情况下贴图应该是 <code>textures/earth.jpg</code> 这样的外部文件。但双击打开时页面地址是 <code>file://</code>，浏览器会以「跨域」为由拒绝把本地图片交给 WebGL 当贴图用，控制台报 <code>LOAD_ERROR</code>，球就是一片纯色。</p>
+        <p>绕过的办法是把图片转成 base64 的 data URI 内嵌进 JS。代价是文件体积变大（地球一套 1.3MB，其余行星 2.4MB）、首屏解析变慢；换来的是「拷到任何一台电脑上、双击就能跑」，不需要起本地服务器。这个站点的第一约束就是这一条。</p>
+        <p>顺带一个副作用：CSS 的 <code>background-image</code> 不受这个限制，所以少数地方仍然用图片文件（首页整屏大图）。</p>
+      </section>
+
+      <section class="kuai" id="p-04">
+        <h2><span class="num">04</span><em>NO GLTF</em>为什么没有用模型文件</h2>
+        <p>飞船和所有星球都是代码里用基础几何体拼的，没有 <code>.glb</code> / <code>.gltf</code>。原因有三个：引 glTF 要挂 loader、要额外拖几百 KB 的二进制文件、而且 <code>file://</code> 下读取二进制同样会被拦。三条加起来，等于把「双击即开」这个前提拆掉。</p>
+        <p>所以飞船是用 <code>ExtrudeGeometry</code>（俯视轮廓挤出船体）+ 圆柱体（双引擎舱）+ 圆台（舰桥）拼的重巡洋舰；详情页的星球是球体 + 实拍贴图 + 着色器，不规则小天体（火卫一）则把球面顶点按正弦推一推，出来是块歪石头。观感靠贴图和光照，不靠模型面数。</p>
+      </section>
+
+      <section class="kuai" id="p-05">
+        <h2><span class="num">05</span><em>SPHERE</em>详情页那颗球</h2>
+        <p>详情页右上那颗球是 three.js 现渲的，不是一个圆图片：能拖 360° 转、滚轮拉近、双击回正，松手带惯性，静置时按各自真实的自转周期慢慢转（金星 243 天一圈，所以它几乎是静止的，这是对的）。</p>
+        <p>自转轴倾角也按真值给：地球 23.4°、火星 25.2°、天王星 97.8°（躺着转）、金星 177°（逆向）。土星环挂在赤道面上，所以会跟着 26.7° 一起歪。</p>
+        <p>地球另外叠了三层：云层（加法混合，只在受光面出现）、夜面城市灯光（着色器里按入射角混进去）、边缘大气散射（菲涅耳）。这些都在同一个 Phong 材质上插入代码完成，没有换自定义 ShaderMaterial——因为还想留着凹凸贴图。</p>
+      </section>
+
+      <section class="kuai" id="p-06">
+        <h2><span class="num">06</span><em>PERFORMANCE</em>性能：一张显卡能扛多少</h2>
+        <p>3D 场景里只有一个光源：位于太阳位置的点光，加一点环境光。没有阴影贴图、没有环境反射贴图——这两样在 3600 单位的场景里精度完全不够，画出来是一堆锯齿。</p>
+        <p>泛光是手写的三步管线：场景先画进离屏缓冲，把亮度超过阈值的部分抽出来，横竖各模糊一次再叠回去。太阳、引擎喷焰、星球受光面因此会往外洇一层光，画面才不像纯色 3D 模型。渲染像素比上限压在 1.7，帧率低于 40 会自动关掉泛光——先保流畅，再谈好看。</p>
+        <p>详情页那颗球的阴影只为土星环开，阴影相机只覆盖 ±3 单位的范围，所以开销可以忽略。</p>
+      </section>
+
+      <section class="kuai" id="p-07">
+        <h2><span class="num">07</span><em>DATA</em>数据与文献</h2>
+        <p>半径、质量、重力、公转自转周期等参数取自 NASA NSSDC Planetary Fact Sheet；每个天体的详情页末尾都列了参考文献，共 18 条，包括 Canup 2012（月球大碰撞）、Kivelson 2000（木卫二冰下海洋）、Bolton 2017（朱诺号）、Soderblom 1990（海卫一喷流）等。</p>
+        <p>引文只写到「作者 · 标题 · 年份 · 期刊卷页」，公开报告和数据集给 NASA 官网链接。<b>没有编造 DOI</b>——编一个看起来专业的编号，比不写更糟。参数表里那行「地球的几倍」是页面按地球基准值（直径 12742 公里、重力 9.81、密度 5.51）当场算的，不是抄来的。</p>
+        <p>影像来源：Solar System Scope 的 2K 行星图（CC BY 4.0，原始影像出自 NASA / JPL / Cassini / Juno / MESSENGER）；地球为 NASA Blue Marble / Black Marble、云合成图与 SRTM 高程（公有领域）。</p>
+      </section>
+
+      <section class="kuai" id="p-08">
+        <h2><span class="num">08</span><em>LIMITS</em>已知限制</h2>
+        <p>不模拟引力与轨道力学：飞船是「匀速 + 阻力」的街机手感，不会真的被行星捕获，也不会因为靠近太阳而加速。行星的公转是按真实周期比跑的，但时间流速被放慢过，否则一天等于一年。</p>
+        <p>不模拟行星际飞行的时间成本：跃迁是一瞬间的事。真实的霍曼转移，去火星要 8 个月，去海王星要 12 年。</p>
+        <p>卫星只做了 9 颗（月球、火卫一、四颗伽利略卫星、土卫六、天卫三、海卫一），土星实际有 146 颗已确认卫星，这里只挑了最有代表性的。小行星带用点云示意，没有单独建模谷神星。</p>
+        <p>没有做的还有：大气折射与日食、行星环在行星表面的真实投影（详情页有，3D 场景里没有）、以及所有天体的自转轴在 3D 场景里的倾角。</p>
+      </section>
+
+      <section class="biao-kuang" id="p-biao">
+        <h2><span class="num">＋</span><em>STACK</em>技术栈</h2>
+        <div class="biao-ge">
+          <div class="biao-hang"><span class="biao-yao">渲染</span><span class="biao-zhi">Three.js r147（本地 vendor 副本，UMD 版，不用 CDN 与 ES module）</span></div>
+          <div class="biao-hang"><span class="biao-yao">语言</span><span class="biao-zhi">原生 HTML / CSS / JavaScript（ES5 语法，无编译步骤）</span></div>
+          <div class="biao-hang"><span class="biao-yao">着色</span><span class="biao-zhi">一个通用 shader 管八颗行星；地球与详情页球体用 onBeforeCompile 注入夜面灯光与菲涅耳</span></div>
+          <div class="biao-hang"><span class="biao-yao">贴图</span><span class="biao-zhi">行星实拍影像 base64 内嵌；九颗卫星由 canvas 逐像素程序化生成</span></div>
+          <div class="biao-hang"><span class="biao-yao">后处理</span><span class="biao-zhi">手写泛光：离屏 HalfFloat 缓冲 + 亮度阈值 + 两次高斯模糊</span></div>
+          <div class="biao-hang"><span class="biao-yao">交互</span><span class="biao-zhi">键盘驾驶 + 鼠标视角 + PointerEvents 拖动球体（含惯性）</span></div>
+          <div class="biao-hang"><span class="biao-yao">文件</span><span class="biao-zhi">0 个依赖安装、0 次网络请求、0 个后端接口，双击 index.html 即可运行</span></div>
+          <div class="biao-hang"><span class="biao-yao">课程</span><span class="biao-zhi">Web 前端技术 · 期末项目</span></div>
+        </div>
+      </section>
+
+      <section class="xia" style="margin-top:40px">
+        <a class="xia-ka" href="index.html">
+          <em>BACK</em>
+          <b>回到太阳系</b>
+        </a>
+        <div class="xia-you">
+          <a class="xia-ka" href="index.html?go=3">
+            <em>NEXT</em>
+            <b>从地球出发</b>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<div class="jiao">
+  <span>太阳系航行 · SOLAR VOYAGE</span>
+  <em>关于本站 · 取舍说明</em>
+</div>
+
+</body>
+</html>
