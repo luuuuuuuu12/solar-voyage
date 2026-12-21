@@ -127,8 +127,10 @@
   <p class="bei">距离与大小为观赏做了压缩，不是真实比例。</p>
 </section>
 
-<!-- 移动端触控按钮 -->
-<div id="chumo" class="yin">
+<!-- 移动端触控按钮：不再用 .yin 控制
+     （.yin 是 opacity/visibility 隐藏，脚本从没摘过这个类，手机上永远出不来；
+     改成默认 display:none，只在触屏设备上 display:flex） -->
+<div id="chumo">
   <button id="btn-qian">前进</button>
   <button id="btn-chong">加速</button>
   <button id="btn-sha">刹车</button>
