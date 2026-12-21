@@ -1,0 +1,200 @@
+
+/* ===========================================================
+   轨道总览（2D 俯视）
+   左边一张会动的轨道图，右边一列开关和实时数据。
+   =========================================================== */
+#guidao {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s16) var(--s24) var(--s24);
+  background: rgba(4, 6, 12, 0.95);
+  backdrop-filter: blur(14px);
+  transition: opacity 0.24s, visibility 0.24s;
+}
+.gd-tou {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s16);
+  padding-bottom: var(--s16);
+}
+.gd-biaoti h2 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--wen);
+}
+.gd-biaoti h2 span {
+  margin-left: var(--s8);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--zhu);
+  opacity: 0.7;
+}
+.gd-biaoti p {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #7f96b4;
+}
+.gd-shen {
+  flex: 1;
+  display: flex;
+  gap: var(--s16);
+  min-height: 0;
+}
+.gd-zuo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: rgba(8, 14, 24, 0.6);
+  border: 1px solid var(--xian);
+  border-radius: var(--yuan);
+  overflow: hidden;
+}
+#gd-hua { flex: 1; width: 100%; display: block; }
+.gd-zhu {
+  padding: 7px 12px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #6f86a4;
+  border-top: 1px solid rgba(110, 231, 255, 0.08);
+}
+.gd-you {
+  flex: none;
+  width: 332px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  overflow-y: auto;
+}
+.gd-kuai {
+  padding: 12px 14px;
+  background: rgba(10, 19, 34, 0.86);
+  border: 1px solid var(--xian);
+  border-radius: 8px;
+}
+.gd-kuai h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s8);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--zhu);
+}
+.gd-kuai h3 span {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #6f86a4;
+}
+.gd-su {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.gd-su input[type="range"] {
+  flex: 1;
+  height: 3px;
+  accent-color: #6ee7ff;
+  cursor: pointer;
+}
+.gd-su b {
+  width: 40px;
+  font-size: 12px;
+  color: var(--wen);
+  text-align: right;
+}
+.gd-niu {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #c8dcef;
+  background: rgba(110, 231, 255, 0.06);
+  border: 1px solid rgba(110, 231, 255, 0.28);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.gd-niu:hover { background: rgba(110, 231, 255, 0.14); color: #fff; }
+.gd-niu.on {
+  color: #04121a;
+  background: linear-gradient(180deg, #a9f2ff, #6ee7ff);
+  border-color: #9ff0ff;
+}
+.gd-pai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.gd-xuan {
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #9db3cd;
+  background: rgba(110, 231, 255, 0.03);
+  border: 1px solid rgba(110, 231, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.gd-xuan:hover { color: #fff; border-color: rgba(110, 231, 255, 0.45); }
+.gd-xuan.on {
+  color: #04121a;
+  background: linear-gradient(180deg, #a9f2ff, #6ee7ff);
+  border-color: #9ff0ff;
+}
+.gd-shuo {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.85;
+  color: #8ea6c4;
+}
+.gd-shuju {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+.gd-shuju div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  background: rgba(110, 231, 255, 0.04);
+  border-radius: 4px;
+}
+.gd-shuju dt {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #7f96b4;
+}
+.gd-shuju dd {
+  font-size: 11.5px;
+  color: var(--wen);
+}
+
+@media (max-width: 1020px) {
+  .gd-shen { flex-direction: column; }
+  .gd-you { width: auto; max-height: 42vh; flex-direction: row; flex-wrap: wrap; }
+  .gd-kuai { flex: 1 1 220px; }
+}
+
+@media (max-width: 768px) {
+  #guidao { padding: var(--s8) var(--s8) var(--s8); }
+  .gd-tou { padding-bottom: var(--s8); }
+  .gd-biaoti h2 { font-size: 14px; letter-spacing: 0.18em; }
+  .gd-biaoti p { display: none; }
+  .gd-you { flex-direction: column; max-height: 46vh; }
+}
