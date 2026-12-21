@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天体详情 · 太阳系航行</title>
+<meta name="description" content="太阳系航行 · 18 个天体的图文详情：关键数据、完整物理参数、七节正文、探测年表与参考文献，右上那颗球可以用鼠标 360° 拖动。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天体详情 · 太阳系航行">
+<meta property="og:description" content="18 个天体：从太阳一路读到海卫一，参数取 NASA NSSDC，文献按节归属。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/xingqiu.css">
+</head>
+<body>
+
+<!-- 顶栏：返回 / 站名 / 编号 -->
+<div class="ding">
+  <a class="fan" href="index.html">← 返回首页</a>
+  <span class="logo">太阳系航行<em>SOLAR VOYAGE</em></span>
+  <span class="hao-ding" id="hao-ding">03 / 18</span>
+  <button id="btn-huazhi" title="切换画质：高 / 中 / 低">画质 高</button>
+</div>
+
+<main class="nei">
+
+  <!-- 头图：左文右球 -->
+  <section class="tou">
+    <div class="tou-wen">
+      <p class="hao" id="hao">天体 03</p>
+      <h1 id="ming">地球</h1>
+      <p class="ying" id="ying">EARTH</p>
+      <p class="lei" id="lei">岩石行星 · 宜居带</p>
+      <p class="yin" id="yin"></p>
+      <p class="lead" id="lead"></p>
+      <div class="niu">
+        <a class="niu-zhu" id="qu3d" href="index.html">在 3D 里看它</a>
+        <a class="niu-ci" href="index.html">回到太阳系</a>
+      </div>
+    </div>
+    <div class="qiu-kuang">
+      <canvas class="qiu3d" id="qiu3d"></canvas>
+      <i class="qiu" id="qiu" hidden></i>
+      <i class="guang" id="guang"></i>
+      <p class="qiu-tip">拖动旋转 · 滚轮缩放 · 双击回正</p>
+    </div>
+  </section>
+
+  <div class="wenzhang">
+
+    <!-- 目录 -->
+    <aside class="mu">
+      <p class="mu-ti">本页目录</p>
+      <a href="#p-shu">关键数据</a>
+      <a href="#p-biao">完整物理参数</a>
+      <a href="#p-01"><b>01</b>它怎么来的</a>
+      <a href="#p-02"><b>02</b>轨道与自转</a>
+      <a href="#p-03"><b>03</b>内部与表面</a>
+      <a href="#p-04"><b>04</b>大气与环境</a>
+      <a href="#p-05"><b>05</b>周边与系统</a>
+      <a href="#p-06"><b>06</b>探测史</a>
+      <a href="#p-07"><b>07</b>还没解决的问题</a>
+      <a href="#p-cankao">参考文献</a>
+      <a href="#p-biji">我的观测笔记</a>
+    </aside>
+
+    <article class="zheng">
+
+      <!-- 关键数据 -->
+      <section class="shu" id="p-shu">
+        <p class="biao-ti"><em>KEY DATA</em>关键数据</p>
+        <div class="shu-lie" id="shu-lie"></div>
+      </section>
+
+      <!-- 完整物理参数 -->
+      <section class="biao-kuang" id="p-biao">
+        <h2><span class="num">＋</span><em>PARAMETERS</em>完整物理参数</h2>
+        <div class="biao-ge" id="biao-ge"></div>
+        <p class="biao-zhu">数值取自 NASA NSSDC Planetary Fact Sheet，按常规精度四舍五入；1 AU = 1.496×10⁸ 公里。</p>
+      </section>
+
+      <!-- 01 起源 -->
+      <section class="kuai" id="p-01">
+        <h2><span class="num">01</span><em>ORIGIN</em>它怎么来的</h2>
+        <p id="qiyuan"></p>
+      </section>
+
+      <!-- 02 轨道与自转 -->
+      <section class="kuai" id="p-02">
+        <h2><span class="num">02</span><em>ORBIT</em>轨道与自转</h2>
+        <p id="dao"></p>
+      </section>
+
+      <!-- 03 内部与表面 -->
+      <section class="kuai" id="p-03">
+        <h2><span class="num">03</span><em>INTERIOR</em>内部与表面</h2>
+        <p id="nei-bu"></p>
+      </section>
+
+      <!-- 04 大气与环境 -->
+      <section class="kuai" id="p-04">
+        <h2><span class="num">04</span><em>ATMOSPHERE</em>大气与环境</h2>
+        <p id="qi"></p>
+      </section>
+
+      <!-- 05 周边与系统 -->
+      <section class="kuai" id="p-05">
+        <h2><span class="num">05</span><em>SYSTEM</em>周边与系统</h2>
+        <p id="wei"></p>
+      </section>
+
+      <!-- 06 探测史 -->
+      <section class="kuai" id="p-06">
+        <h2><span class="num">06</span><em>EXPLORATION</em>探测史</h2>
+        <ul class="shi" id="shi"></ul>
+        <p class="biao-zhu">任务名称、年份与载荷名称据 NASA、ESA、JAXA 各任务主页，以及文末文献。</p>
+      </section>
+
+      <!-- 07 未解问题 -->
+      <section class="kuai" id="p-07">
+        <h2><span class="num">07</span><em>OPEN QUESTIONS</em>还没解决的问题</h2>
+        <p id="wen"></p>
+      </section>
+
+      <!-- 冷知识 -->
+      <section class="zhi">
+        <p class="zhi-tou">你知道吗</p>
+        <p id="leng"></p>
+      </section>
+
+      <!-- 在太阳系里的位置：按真实 AU 画 -->
+      <section class="wei" id="wei-kuang">
+        <h2><em>POSITION</em>它在哪儿</h2>
+        <div class="wei-xian">
+          <span class="wei-sun">太阳</span>
+          <i class="wei-dian" id="wei-dian"></i>
+          <span class="wei-biao" id="wei-biao"></span>
+          <span class="wei-hai">海王星 30.06</span>
+        </div>
+        <p class="wei-zhu">这条线按真实轨道半径（AU）画，从太阳 0 一直到海王星 30。每 1 AU 是 1.5 亿公里。</p>
+      </section>
+
+      <!-- 我的观测笔记：表单 + 校验 + 只存在本机 -->
+      <section class="biji" id="p-biji">
+        <h2><span class="num">✎</span><em>MY NOTES</em>我的观测笔记</h2>
+        <p class="bj-zhu">写两句留在这里。笔记只存在你这台电脑的浏览器里（localStorage），不上传、不联网，换台机器就看不到。</p>
+
+        <form class="bj-form" id="bj-form" novalidate>
+          <div class="bj-hang">
+            <label for="bj-lai">怎么知道的</label>
+            <select id="bj-lai" name="lai">
+              <option value="实地观测">实地观测</option>
+              <option value="查资料" selected>查资料</option>
+              <option value="课堂笔记">课堂笔记</option>
+              <option value="随便想想">随便想想</option>
+            </select>
+          </div>
+          <div class="bj-hang bj-hang-wen">
+            <label for="bj-wen">写两句<span class="bj-shu" id="bj-shu">0 / 200</span></label>
+            <textarea id="bj-wen" name="wen" rows="3" placeholder="比如：土星环从这个角度看几乎是侧着的，比照片里薄得多。"></textarea>
+            <p class="bj-cuo" id="bj-cuo" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="bj-anniu">
+            <button type="submit" class="bj-song">存下这条</button>
+            <button type="reset" class="bj-qing">清空输入</button>
+            <span class="bj-tip" id="bj-tip" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <ol class="bj-lie" id="bj-lie"></ol>
+      </section>
+
+      <!-- 参考文献 -->
+      <section class="cankao" id="p-cankao">
+        <h2><span class="num">§</span><em>REFERENCES</em>参考文献</h2>
+        <ol id="cankao-lie"></ol>
+        <p class="biao-zhu">文献编号对应上文「完整物理参数」的数值来源与各节的史实依据。任务、日期据 NASA / ESA / JAXA 各任务主页，命名据 IAU 行星命名库。</p>
+      </section>
+
+      <!-- 上一个 / 下一个 -->
+      <nav class="xia">
+        <a class="xia-ka" id="shang" href="index.html"><em>上一个天体</em><b></b></a>
+        <a class="xia-ka xia-you" id="xiayige" href="index.html"><em>下一个天体</em><b></b></a>
+      </nav>
+
+    </article>
+  </div>
+
+</main>
+
+<footer class="jiao">
+  <span>太阳系航行<em>SOLAR VOYAGE</em></span>
+  <span>行星影像：Solar System Scope（CC BY 4.0）· 渲染：Three.js</span>
+  <span><a href="banquan.html" style="color:#7d93ad">版权与素材</a> · <span id="banben">数据版本 2026-12 · 内嵌</span> · Web 前端技术 · 期末项目</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/weixing.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/huazhi.js"></script>
+<script src="js/qiu3d.js"></script>
+<script src="js/xiangqing.js"></script>
+<script src="js/xiangqing-wei.js"></script>
+<script src="js/xingqiu.js"></script>
+<script src="js/biji.js"></script>
+<script src="js/qingqiu.js"></script>
+</body>
+</html>
