@@ -155,7 +155,7 @@ var Shijie = (function () {
         '  float lam = pow(clamp((ndl + 0.04) / 1.04, 0.0, 1.0), 0.9);',
         // 海面压暗偏蓝，陆地保持本色
         '  vec3 dim = mix(ri, ri * vec3(0.74, 0.87, 1.06), shui * 0.7);',
-        '  vec3 c = dim * (0.002 + 1.2 * lam);',
+        '  vec3 c = dim * (0.004 + 1.02 * lam);',
         // 海面反光：太阳直射时海面那一小片刺眼的高光
         '  vec3 H = normalize(L + V);',
         '  float spec = pow(max(dot(Np, H), 0.0), 2400.0) * shui * smoothstep(0.0, 0.32, ndl);',
@@ -166,7 +166,7 @@ var Shijie = (function () {
         '  c += vec3(1.0, 0.74, 0.42) * yeL * 2.1 * yeQ;',
         // 边缘大气散射：贴着一圈蓝，这就是「有大气」的直观证据
         '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.4);',
-        '  c += vec3(0.16, 0.36, 0.78) * fres * (0.1 + 0.9 * smoothstep(-0.2, 0.4, ndl)) * 0.7 * qiang;',
+        '  c += vec3(0.20, 0.44, 0.86) * fres * (0.1 + 0.9 * smoothstep(-0.2, 0.4, ndl)) * 1.0 * qiang;',
         // 晨昏线暖色：只在很窄的一条里出现，宽了就变成一层褐
         '  float chen = smoothstep(0.06, 0.0, abs(ndl)) * 0.06;',
         '  c += vec3(1.0, 0.36, 0.14) * chen * qiang;',
