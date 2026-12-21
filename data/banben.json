@@ -1,0 +1,5 @@
+{
+  "ban": "2026-12",
+  "lai": "NASA NSSDC Planetary Fact Sheet + JPL 近似根数",
+  "zhu": "部署到 http(s) 后由 qingqiu.js 用 fetch 读取；file:// 下读不到，页面自动用内嵌兜底文案。"
+}
