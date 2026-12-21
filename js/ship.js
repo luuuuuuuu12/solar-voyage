@@ -21,6 +21,7 @@ var Feichuan = (function () {
   var jian = {};                      // 键盘按下状态
   var chumo = { qian: false, chong: false, sha: false };
   var shu = 0, zong = 0;              // 鼠标累积位移（左右 / 上下）
+  var yao = { x: 0, y: 0 };           // 方向轮盘：-1~1，松手回 0
   var suoding = false;                // 鼠标是否已锁定
   var yan = [];                       // 尾焰光团
   var yanTui = [];                    // 尾焰锥体（会被拉长）
@@ -373,6 +374,56 @@ var Feichuan = (function () {
       b.addEventListener('mouseup', guan);
       b.addEventListener('mouseleave', guan);
     });
+
+    /* 左下角方向轮盘：拖到哪儿船就往哪儿匀着转，推得越远转得越快，松手回中。
+       用 pointer 事件，手指和鼠标走同一套；setPointerCapture 保证手指滑出底盘
+       也不会丢掉这根手指。 */
+    var pan = document.getElementById('yaogan');
+    var tou = pan && pan.querySelector('.yao-tou');
+    if (pan && tou) {
+      var zhongX = 0, zhongY = 0, ban = 42, anZhe = false;
+
+      var baiHui = function () {
+        anZhe = false;
+        yao.x = 0;
+        yao.y = 0;
+        pan.classList.remove('zai-dong');
+        tou.style.transform = '';
+      };
+
+      var tui = function (e) {
+        var dx = e.clientX - zhongX;
+        var dy = e.clientY - zhongY;
+        var ju = Math.sqrt(dx * dx + dy * dy);
+        if (ju > ban) { dx = dx / ju * ban; dy = dy / ju * ban; }   // 拖出盘外就贴着边
+        yao.x = dx / ban;
+        yao.y = dy / ban;
+        tou.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      };
+
+      pan.addEventListener('pointerdown', function (e) {
+        var r = pan.querySelector('.yao-pan').getBoundingClientRect();
+        zhongX = r.left + r.width / 2;
+        zhongY = r.top + r.height / 2;
+        ban = r.width * 0.36;
+        anZhe = true;
+        pan.classList.add('zai-dong');
+        if (pan.setPointerCapture) { try { pan.setPointerCapture(e.pointerId); } catch (err) {} }
+        tui(e);
+        e.preventDefault();
+      }, { passive: false });
+
+      pan.addEventListener('pointermove', function (e) {
+        if (!anZhe) return;
+        tui(e);
+        e.preventDefault();
+      }, { passive: false });
+
+      pan.addEventListener('pointerup', baiHui);
+      pan.addEventListener('pointercancel', baiHui);
+      // 手指滑到别处才松开时，pointerup 不一定落在盘上
+      pan.addEventListener('lostpointercapture', baiHui);
+    }
   }
 
   /* ---------------- 初始化 ---------------- */
@@ -517,6 +568,13 @@ var Feichuan = (function () {
       mesh.rotateX(-zong * 0.0021);
       shu = 0;
       zong = 0;
+    }
+
+    // 方向轮盘：按推杆幅度给转速，小幅微调、大幅快转（平方根曲线比线性好控）
+    if (yao.x || yao.y) {
+      var qing = function (v) { return (v < 0 ? -1 : 1) * Math.sqrt(Math.abs(v)); };
+      mesh.rotateY(-qing(yao.x) * dt * 1.5);
+      mesh.rotateX(-qing(yao.y) * dt * 1.1);
     }
 
     // 滚转
