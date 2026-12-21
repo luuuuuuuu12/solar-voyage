@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天体对比 · 太阳系航行</title>
+<meta name="description" content="按真实半径比把两个天体并排摆在一起：地球对木星，半径 10.97 倍、体积 1,321 倍，并算出每像素多少公里。两个球都能拖 360° 转。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/xingqiu.css">
+</head>
+<body>
+
+<div class="ding">
+  <a class="fan" href="index.html">← 返回首页</a>
+  <span class="logo">天体对比<em>SIZE COMPARISON</em></span>
+  <span class="hao-ding">按真实半径</span>
+  <button id="btn-huazhi" title="切换画质：高 / 中 / 低">画质 高</button>
+</div>
+
+<main class="nei">
+
+  <section class="db-tou">
+    <p class="hao">对比模式</p>
+    <h1>把两颗星球放在一起</h1>
+    <p class="lead">两个球按真实半径比画：一个像素代表多少公里，下面的标尺会算给你。木星旁边的地球只有一个点，
+      太阳旁边的地球连点都算不上——这就是"看起来都差不多"的图给人的错觉。</p>
+  </section>
+
+  <section class="db-xuan">
+    <label>左边<select id="db-a"></select></label>
+    <span class="db-cha">对</span>
+    <label>右边<select id="db-b"></select></label>
+  </section>
+
+  <section class="db-hua-kuang">
+    <canvas id="db-hua"></canvas>
+    <p class="db-zhu" id="db-zhu"></p>
+  </section>
+
+  <section class="db-jie" id="db-jie"></section>
+
+  <section class="db-biao-kuang">
+    <h2><span class="num">≡</span><em>NUMBERS</em>并排看数字</h2>
+    <div class="db-biao" id="db-biao"></div>
+    <p class="biao-zhu">半径、直径取 NASA NSSDC Planetary Fact Sheet 与 JPL 卫星参数页；
+      体积比、表面积比由半径算出（4/3πr³、4πr²）。卫星数据见各自详情页。</p>
+  </section>
+
+  <nav class="xia">
+    <a href="index.html">← 回到太阳系</a>
+    <a href="guocheng.html">看看这站是怎么做出来的 →</a>
+  </nav>
+
+</main>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/weixing.js"></script>
+<script src="js/huazhi.js"></script>
+<script src="js/qiu3d.js"></script>
+<script src="js/duibi.js"></script>
+</body>
+</html>
