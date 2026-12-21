@@ -379,11 +379,13 @@ canvas#changjing {
 }
 
 /* ---------- 移动端触控 ---------- */
+/* 桌面默认不显示，只有触屏设备才放出来（见下面 pointer:coarse 那条）。
+   原先靠 .yin 隐藏，而脚本从没摘过这个类，手机上这组按钮等于不存在。 */
 #chumo {
   position: fixed;
   right: var(--s16);
   bottom: 120px;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--s8);
   z-index: 6;
@@ -1767,6 +1769,8 @@ body.ting #shijian { opacity: 0 !important; visibility: hidden !important; point
 
 /* 触屏设备：点得到比好看重要，按钮一律加到 44px 以上 */
 @media (pointer: coarse) {
+  /* 只要是手指操作，就把前进/加速/刹车放出来 */
+  #chumo { display: flex; }
   #btn-fanhui,
   #btn-shengyin,
   #btn-huazhi,
@@ -1913,4 +1917,20 @@ body.ting #shijian { opacity: 0 !important; visibility: hidden !important; point
   /* 键盘提示在手机上没有意义 */
   .jie-jian { display: none; }
   .jie-xia { margin-top: 14px; font-size: 10px; }
+
+  /* 触控按钮抬到跃迁面板上面，别被 18 个天体按钮压住 */
+  #chumo {
+    bottom: 216px;
+    right: 10px;
+    gap: 6px;
+  }
+  #chumo button {
+    width: 58px;
+    height: 58px;
+    font-size: 11.5px;
+  }
+  #chumo button#btn-sha {
+    width: 48px;
+    height: 48px;
+  }
 }
