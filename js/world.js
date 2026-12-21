@@ -808,26 +808,27 @@ var Shijie = (function () {
         }
         o.pos.copy(o.mesh.position);
       }
-      o.mesh.rotation.y += d.zi * dt;
-      if (o.yun) o.yun.rotation.y += dt * 0.014;
+      // 自转也得跟着时间流速走：不然时间调慢/暂停了星球还在原地转，看着就不对
+      o.mesh.rotation.y += d.zi * suDu * jinFang * dt;
+      if (o.yun) o.yun.rotation.y += dt * 0.014 * suDu * jinFang;
     }
 
     // 卫星绕着自己的行星转
     for (var m = 0; m < weis.length; m++) {
       var w = weis[m];
-      w.jiao += w.su * 0.45 * dt;      // 0.45：卫星也放慢，不然绕着父星转得眼花
+      w.jiao += w.su * 0.45 * suDu * jinFang * dt;   // 0.45：卫星也放慢，不然绕着父星转得眼花
       w.mesh.position.set(
         w.fu.pos.x + Math.cos(w.jiao) * w.ju,
         w.fu.pos.y + Math.sin(w.jiao * 0.7) * w.ju * 0.1,
         w.fu.pos.z + Math.sin(w.jiao) * w.ju
       );
       w.pos.copy(w.mesh.position);
-      w.mesh.rotation.y += dt * 0.35;
+      w.mesh.rotation.y += dt * 0.35 * suDu * jinFang;
     }
 
-    if (belt) belt.rotation.y += dt * 0.007;
-    if (kuiper) kuiper.rotation.y += dt * 0.0016;
-    if (oort) oort.rotation.y += dt * 0.0007;
+    if (belt) belt.rotation.y += dt * 0.007 * suDu * jinFang;
+    if (kuiper) kuiper.rotation.y += dt * 0.0016 * suDu * jinFang;
+    if (oort) oort.rotation.y += dt * 0.0007 * suDu * jinFang;
   }
 
   /* ---------------- 画质档位 ----------------
