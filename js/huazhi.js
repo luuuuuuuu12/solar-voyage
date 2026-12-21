@@ -1,13 +1,13 @@
 /* ===========================================================
    huazhi.js —— 画质档位
-   高：像素比 1.7 + 泛光 + 球体 96 段
+   高：像素比 2.0 + 泛光 + 球体 全段（128×80 / 96×64）
    中：像素比 1.2 + 泛光 + 球体 64 段
    低：像素比 1.0 + 关泛光 + 球体 40 段
    先按机器猜一个，再让用户自己切；选了记在本地，下次打开还是这个档。
    =========================================================== */
 var Huazhi = (function () {
   var MING = ['高', '中', '低'];
-  var BI = [1.7, 1.2, 1.0];
+  var BI = [2.0, 1.2, 1.0];
   var SHUOMING = [
     '球体 全段数 · 星点 100% · 大气 开 · 泛光 开',
     '球体 64 段 · 星点 72% · 大气 开 · 泛光 开',
@@ -23,8 +23,11 @@ var Huazhi = (function () {
       var e = g && g.getExtension('WEBGL_debug_renderer_info');
       if (e) r = g.getParameter(e.UNMASKED_RENDERER_WEBGL) || '';
     } catch (e1) {}
-    // 手机 GPU 和核显先降一档，独显台式机给满
-    if (/Mali|Adreno|PowerVR|Intel\(R\) HD Graphics 4/i.test(r) || he <= 2) return 2;
+    // 手机/核显先降一档，独显台式机给满。
+    // 以前手机直接判到「低」（32 段、没大气、没泛光），跟详情页那颗球差太远，
+    // 所以手机只降到「中」，真跑不动的再自己按 P 往下切。
+    if (/Mali|Adreno|PowerVR/i.test(r)) return 1;
+    if (/Intel\(R\) HD Graphics 4/i.test(r) || he <= 2) return 2;
     if (he <= 4) return 1;
     return 0;
   }
