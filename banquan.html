@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版权与素材 · 太阳系航行</title>
+<meta name="description" content="太阳系航行的版权说明：站点代码、天文数据、行星影像、字体与第三方库各自的来源与授权，以及本项目的使用范围。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a12'/%3E%3Cellipse cx='32' cy='33' rx='23' ry='8' fill='none' stroke='%236ee7ff' stroke-opacity='0.7' stroke-width='3' transform='rotate(-22 32 33)'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%236ee7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/xingqiu.css">
+<style>
+  .bz-tou { padding: 96px 0 30px; }
+  .bz-tou .dai { font-size: 11px; letter-spacing: .3em; color: var(--zhu); opacity: .8; }
+  .bz-tou h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 200; letter-spacing: .04em; margin: 12px 0 0; }
+  .bz-tou p.yin { color: var(--ruo); font-size: 14px; line-height: 2; max-width: 46em; margin: 16px 0 0; }
+  .bz-ge { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-size: 13.5px; }
+  .bz-ge th, .bz-ge td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--xian); vertical-align: top; line-height: 1.85; }
+  .bz-ge th { font-weight: 400; color: var(--ruo); font-size: 12px; letter-spacing: .1em; }
+  .bz-ge td:first-child { color: var(--wen); white-space: nowrap; }
+  .bz-ge a { color: var(--zhu); text-decoration: none; border-bottom: 1px solid rgba(110,231,255,.35); }
+  .bz-xiao { color: var(--ruo); font-size: 12.5px; line-height: 1.95; margin: 10px 0 0; }
+  .bz-kuang {
+    border-left: 2px solid rgba(110,231,255,.4);
+    background: rgba(12,22,34,.5);
+    padding: 14px 18px;
+    margin: 18px 0 0;
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--wen);
+  }
+</style>
+</head>
+<body>
+
+<div class="ding">
+  <a class="fan" href="index.html">← 返回首页</a>
+  <span class="logo">太阳系航行<em>SOLAR VOYAGE</em></span>
+  <span class="hao-ding">版权与素材</span>
+</div>
+
+<main class="nei">
+  <div class="bz-tou">
+    <p class="dai">CREDITS &amp; LICENSES</p>
+    <h1>版权与素材</h1>
+    <p class="yin">
+      这个站点的每一张图、每一个数字都不是凭空来的。这一页把来源写全：谁做的、什么协议、能怎么用。
+      抄作业可以，但请把出处一起抄走——这也是本项目所有文献都标到节的原因。
+    </p>
+  </div>
+
+  <div class="wenzhang">
+    <aside class="mu">
+      <p class="mu-ti">本页目录</p>
+      <a href="#bz-1">一、站点本身</a>
+      <a href="#bz-2">二、天文数据</a>
+      <a href="#bz-3">三、影像与贴图</a>
+      <a href="#bz-4">四、第三方库</a>
+      <a href="#bz-5">五、字体与图标</a>
+      <a href="#bz-6">六、使用范围</a>
+      <a href="#bz-7">七、怎么引用</a>
+    </aside>
+
+    <article class="zheng">
+
+      <section class="kuai" id="bz-1">
+        <h2><span class="num">一</span><em>THE SITE</em>站点本身</h2>
+        <p>
+          本站《太阳系航行 SOLAR VOYAGE》是《Web 前端技术》课程的期末综合项目，由本人独立完成：
+          HTML 结构、CSS 样式、JavaScript 交互、Three.js 场景搭建与自定义着色器、全部科普文案与排版。
+        </p>
+        <p>
+          代码（HTML / CSS / JS）以学习与教学演示为目的公开，可阅读、可对照学习；<b>转载整站或用于商业用途前请先联系作者</b>。
+          文中所有科普文字为本人撰写，数值以公开数据源为准（见第二节），不是从某篇文章整段搬运。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-2">
+        <h2><span class="num">二</span><em>DATA</em>天文数据</h2>
+        <table class="bz-ge">
+          <tr><th>用途</th><th>来源</th><th>协议 / 性质</th></tr>
+          <tr>
+            <td>物理参数</td>
+            <td>NASA NSSDC <i>Planetary Fact Sheet</i>（半径、质量、密度、重力、逃逸速度、自转与公转周期、温度等）</td>
+            <td>美国政府作品，公有领域</td>
+          </tr>
+          <tr>
+            <td>行星位置</td>
+            <td>JPL <i>Approximate Positions of the Major Planets</i>（J2000 平根数 + 每世纪变化率）</td>
+            <td>NASA/JPL 公开发布，公有领域</td>
+          </tr>
+          <tr>
+            <td>探测器与史实</td>
+            <td>NASA / ESA / JAXA 各任务主页（旅行者、伽利略、卡西尼、朱诺、信使号、新视野等）</td>
+            <td>公有领域 / 各机构公开资料</td>
+          </tr>
+          <tr>
+            <td>命名</td>
+            <td>IAU 行星系统命名库（卫星名称与编号）</td>
+            <td>公开资料</td>
+          </tr>
+        </table>
+        <p class="bz-xiao">
+          精度说明：参数按常识级四舍五入（如直径取到公里、温度取到整度）；行星位置为平根数近似，1800–2050 年有效，
+          与高精度星历表会有角分量级偏差。本站不用于导航、科研或任何需要精确星历的场合。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-3">
+        <h2><span class="num">三</span><em>IMAGERY</em>影像与贴图</h2>
+        <table class="bz-ge">
+          <tr><th>用在哪</th><th>来源</th><th>协议</th></tr>
+          <tr>
+            <td>八大行星、太阳、月球、土星环</td>
+            <td><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> 2K 贴图；原始影像出自 NASA / JPL / Cassini / Juno / MESSENGER / Hubble</td>
+            <td>CC BY 4.0（需署名）</td>
+          </tr>
+          <tr>
+            <td>地球昼面 / 云 / 高程 / 海洋掩膜</td>
+            <td>NASA Blue Marble、NASA Cloud Composite、SRTM 高程，经 turban/webgl-earth 镜像整理</td>
+            <td>公有领域</td>
+          </tr>
+          <tr>
+            <td>地球夜面城市灯</td>
+            <td>NASA Black Marble（three.js 示例所用的同源贴图）</td>
+            <td>公有领域</td>
+          </tr>
+          <tr>
+            <td>九颗卫星的表面</td>
+            <td>本项目 <code>js/texture.js</code> 用值噪声 + fbm 逐像素程序化生成（按探测器照片的印象调色，不是实拍图）</td>
+            <td>本项目生成</td>
+          </tr>
+        </table>
+        <p class="bz-xiao">
+          Solar System Scope 的贴图按 CC BY 4.0 使用，署名已写在本站页脚与「关于」页。
+          个人对贴图做过两处处理并已在文档里写明：土星环外缘按 alpha 抹除蓝色尾巴、颜色中性化。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-4">
+        <h2><span class="num">四</span><em>LIBRARIES</em>第三方库</h2>
+        <table class="bz-ge">
+          <tr><th>库</th><th>版本 / 用途</th><th>协议</th></tr>
+          <tr>
+            <td>Three.js</td>
+            <td>r147 本地副本（<code>vendor/three.min.js</code>），负责 3D 场景、相机、材质与 WebGL 渲染</td>
+            <td>MIT</td>
+          </tr>
+        </table>
+        <p class="bz-xiao">
+          没有使用任何打包工具、CSS 框架或动画库：翻页、泛光、粒子星空、着色器都是手写的，
+          所以「双击 index.html 就能跑」这件事成立——不需要 node，也不需要联网。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-5">
+        <h2><span class="num">五</span><em>TYPE</em>字体与图标</h2>
+        <p>
+          全站只用系统字体（<code>PingFang SC / Microsoft YaHei / system-ui</code> 等），不加载任何网络字体，
+          避免首屏等待与授权问题；字母与数字使用系统等宽或默认无衬线。
+        </p>
+        <p>
+          图标（返回箭头、关闭叉、音量为文字）全部是字符或 CSS 绘制，没有引入图标库。
+          浏览器标签页那个小图标是本项目用 SVG 现写的（一颗青色太阳 + 一条倾斜轨道），内联在页面里，不占请求。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-6">
+        <h2><span class="num">六</span><em>SCOPE</em>使用范围</h2>
+        <div class="bz-kuang">
+          本站为课程作业与非商业科普演示，<b>不提供任何形式的天文导航、观测预报或科研数据服务</b>；
+          站内所有距离、大小、时间均为科普展示用途，其中太阳半径与外太阳系距离经过压缩（理由见
+          <a href="guanyu.html" style="color:#6ee7ff">关于本站 · 取舍说明</a>），请勿据此做实际计算。
+        </div>
+        <p class="bz-xiao">
+          站内不收集任何个人信息：没有账号、没有表单提交到服务器、没有统计脚本。
+          详情页的「观测笔记」只写进你自己浏览器的 localStorage，清缓存即消失，别人看不到。
+        </p>
+      </section>
+
+      <section class="kuai" id="bz-7">
+        <h2><span class="num">七</span><em>CITE</em>怎么引用</h2>
+        <p>
+          如果要在作业或文章里提到本站，可以这样写：
+        </p>
+        <div class="bz-kuang">
+          《太阳系航行 SOLAR VOYAGE》，Web 前端技术课程期末项目，2026。<br>
+          访问地址：见课程提交材料「线上网址」一栏。<br>
+          数据来源：NASA NSSDC Planetary Fact Sheet；行星位置据 JPL 近似根数；行星影像 © Solar System Scope（CC BY 4.0）。
+        </div>
+        <p class="bz-xiao">
+          站内每个天体详情页末尾都列了该页用到的具体文献（共 18 条），需要更细的出处可以直接引那里的条目。
+        </p>
+      </section>
+
+      <nav class="xia">
+        <a class="xia-ka" href="index.html"><em>回到首页</em><b>太阳系航行</b></a>
+        <a class="xia-ka xia-you" href="guanyu.html"><em>继续读</em><b>关于本站 · 取舍说明</b></a>
+      </nav>
+
+    </article>
+  </div>
+</main>
+
+<footer class="jiao">
+  <span>太阳系航行<em>SOLAR VOYAGE</em></span>
+  <span>行星影像：Solar System Scope（CC BY 4.0）· 渲染：Three.js（MIT）</span>
+  <span>Web 前端技术 · 期末项目</span>
+</footer>
+
+</body>
+</html>
